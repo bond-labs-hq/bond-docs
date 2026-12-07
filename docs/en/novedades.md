@@ -4,25 +4,25 @@ title: What's new
 
 # What's new
 
-## 2026-12-07: the docs move to bond-labs-hq
+## 2026-12-07: new home under `bond-labs-hq`
 
-The product changed shape — the orchestrator is now
-`@bond-labs-hq/bond-orchestrator` and its interface is **Bond**, the desktop app— and
-with it this documentation: the new site (this one) replaces the old version's site,
-which stays as an archive.
+The ecosystem evolved from a local classic-Herdr CLI into a modular architecture built around isolated Docker runs and a dedicated desktop app:
 
-Coming from the previous version? Take the first step in
-[Getting started](/en/getting-started) and settle the old installation with the
-[migration guide](/en/migracion).
+- **`@bond-labs-hq/bond-orchestrator` (`0.5.0`)** replaces `@jmanuelcorral/bond-app` as the local service on `127.0.0.1:6969`, featuring a locked-down delivery channel (`docker exec` + FIFO) and `stdin` credential injection.
+- **Bond (`bond-app` `1.1.0`)** is now the official desktop app, shipping the 5-column `bond-board`, 4-step setup wizard and live `hc` terminal management (TABS or PANES mode).
+- **Modular runner image (`bond-app-runner:p5`)**: selectable tool groups (`esenciales`, `busqueda`, `shell`, language SDKs, `docker` for devcontainers and `contexto` with `rtk` + `headroom`).
+- **Expanded integrations**: **Azure Repos**, **Jira Cloud**, tickets from **open PRs or remote branches**, and automated **hub** analysis (`hub_incomplete` + "Approve fixes").
+- **This docs site (`bond-docs`)**: refreshed visual identity and expanded bilingual ES/EN guides covering workstations, teams, hubs, catalogs, decision memory, full CLI reference, FAQ and glossary.
 
-## Current versions (checked on 2026-12-07)
+Upgrading from the previous version? See the [migration guide](/en/migracion).
 
-| Piece | Version | Repo |
+## Reference versions (checked 2026-12-07)
+
+| Piece | Version | Repository |
 | --- | --- | --- |
-| bond-orchestrator | 0.5.0 | [bond-labs-hq/bond-orchestrator](https://github.com/bond-labs-hq/bond-orchestrator) |
-| bond (CLI) | 1.18.0 | [bond-labs-hq/bond](https://github.com/bond-labs-hq/bond) |
-| Bond (app) | 1.1.0 | [bond-labs-hq/bond-app](https://github.com/bond-labs-hq/bond-app) |
-| hc (herdr-core) | 0.1.22 (pinned in the runner image) | [herdr](https://herdr.dev) |
+| `bond-orchestrator` | `0.5.0` | [bond-labs-hq/bond-orchestrator](https://github.com/bond-labs-hq/bond-orchestrator) |
+| `bond` (CLI) | `1.18.0` | [bond-labs-hq/bond](https://github.com/bond-labs-hq/bond) |
+| **Bond** (`bond-app`) | `1.1.0` | [bond-labs-hq/bond-app](https://github.com/bond-labs-hq/bond-app) |
+| `hc` (`herdr-core`) | `0.1.22` (pinned in runner) | [herdr.dev](https://herdr.dev) |
 
-Each piece's changelog lives in its GitHub releases; `bond-orchestrator update` and
-`bond update` track them for you.
+To stay current: `bond-orchestrator update` upgrades the orchestrator and `bond`, while **Bond** self-updates from its SHA-256 verified GitHub releases.

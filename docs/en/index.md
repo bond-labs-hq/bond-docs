@@ -3,12 +3,12 @@ layout: home
 
 hero:
   name: bond
-  text: Your coding-agent orchestrator
-  tagline: "Write a ticket, drop it on the board, and bond-orchestrator runs it in its own Docker container: one agent per repo, several runs at a time, delivery by branch. bond, hc and the Bond desktop app are the pieces."
+  text: Orchestrate coding agents in isolated runs
+  tagline: "Create a ticket on the Bond board and bond-orchestrator runs it inside its own Docker container: one agent per repo, parallel runs, automatic verification and PR delivery."
   actions:
     - theme: brand
       text: Start here
-      link: /getting-started
+      link: /en/getting-started
     - theme: alt
       text: View on GitHub
       link: https://github.com/bond-labs-hq/bond-orchestrator
@@ -16,42 +16,87 @@ hero:
 features:
   - icon: '<span class="feature-badge">ticket → run</span>'
     title: From ticket to run
-    details: "The board moves your tickets through columns (Ready, Running, Waiting, Finished, Error). Drag a card to Running and a run is born: a hub container with its own hc and bond."
-    link: /orquestador
+    details: "Create a ticket manually, from GitHub, Jira or an open PR. Drag it to Running in Bond and an isolated run spins up with its own hc and bond."
+    link: /en/orquestador
     linkText: How the orchestrator works
-  - icon: '<span class="feature-badge">isolated runs</span>'
-    title: One container per run
-    details: "Every run lives in its container, credentials arriving over stdin and no shared volumes. When it finishes, the hc machine and its network are removed with the container."
-    link: /orquestador
-    linkText: Runs, runner image and service
+  - icon: '<span class="feature-badge">1 container / run</span>'
+    title: Isolation and security
+    details: "Dedicated runner image, credentials sent over stdin, zero shared host volumes and no published ports. Delivery pushes happen from the host with your token."
+    link: /en/orquestador#security
+    linkText: Security model
+  - icon: '<span class="feature-badge">multi-repo · hub</span>'
+    title: Single repos or full hubs
+    details: "Coordinate changes across frontend, backend and shared libraries with hub.toml: one vertical branch, one worktree and one agent per repository inside the run."
+    link: /en/hubs-y-decisiones
+    linkText: Hubs, catalogs and decisions
   - icon: '<span class="feature-badge">7 agents</span>'
-    title: The agents you use
-    details: "pi, Claude Code, Codex, Copilot CLI, opencode, Crush or Antigravity. None is required: one is enough to orchestrate; inside a run, delegates take the first free hc minion."
-    link: /piezas
-    linkText: The ecosystem pieces
-  - icon: '<span class="feature-badge">npm</span>'
-    title: Installed with npm
-    details: "One command installs everything — orchestrator, bond and the Bond app: npx -y @bond-labs-hq/bond-orchestrator@latest setup. Internal updates read npm; the app, its GitHub releases."
-    link: /getting-started
-    linkText: Installation and first steps
+    title: Your agents, one desk
+    details: "pi, Claude Code, Codex, Copilot CLI, opencode, Crush or Antigravity (agy). Inside a run, the lead agent delegates parallel work with bond team."
+    link: /en/puesto-y-equipos
+    linkText: Workstation and teams
 ---
 
-## What is this?
+## How it works end to end
 
-**bond-orchestrator** is a local orchestrator: there is no external server. It reads your
-repos and your tickets (GitHub, Azure DevOps, Jira), launches each ticket in its own
-container and watches the run until it delivers a branch with the work. The interface is
-**Bond**, the desktop app, and the state lives on your machine (`~/.bond-app`).
+<div class="bond-pipeline">
+  <div class="bond-step">
+    <div class="bond-step-num">1</div>
+    <strong>Ticket</strong>
+    <span>Write it by hand or import a GitHub issue, Jira issue or open PR. Pick your repo (or hub) and agent.</span>
+  </div>
+  <div class="bond-step">
+    <div class="bond-step-num">2</div>
+    <strong>Container + hc</strong>
+    <span>bond-orchestrator boots <code>bond-app-runner:p5</code>, injects credentials over <code>stdin</code> and registers the machine in <code>hc</code>.</span>
+  </div>
+  <div class="bond-step">
+    <div class="bond-step-num">3</div>
+    <strong>Work &amp; delegation</strong>
+    <span>The lead agent (<code>gru</code>) implements or spawns teammates with <code>bond team</code> while you watch live terminals in Bond.</span>
+  </div>
+  <div class="bond-step">
+    <div class="bond-step-num">4</div>
+    <strong>Verify &amp; PR</strong>
+    <span><code>bond-app pr</code> or "Deliver…" runs verification commands, commits and opens the PR from the host.</span>
+  </div>
+</div>
 
-The pieces that come with it:
+## Ecosystem pieces
 
-- **bond** — the CLI that configures the agents, generates their per-repo integration and
-  coordinates teams inside a run.
-- **hc** (herdr-core) — the multiplexed-terminal core where every agent lives; its version
-  is pinned in the orchestrator and in the app.
-- **Bond** — the desktop app: board, settings and orchestrator supervision.
+Four focused tools share the job — no lock-in to a single model or vendor.
 
-::: tip Coming from the old install?
-The old installation (`@jmanuelcorral/*`, Homebrew or binaries) has a
-[migration guide](/migracion) that keeps your configuration, token and runs.
+<div class="bond-card-grid">
+  <div class="bond-card">
+    <div class="bond-card-kicker">local service · 127.0.0.1:6969</div>
+    <h3>bond-orchestrator</h3>
+    <p>The background engine. Manages ticket queues, Docker containers, verification loops, the FIFO delivery channel and host-side git pushes.</p>
+  </div>
+  <div class="bond-card">
+    <div class="bond-card-kicker">desktop app · v1.1.0</div>
+    <h3>Bond</h3>
+    <p>Your visual workspace: 5-column Kanban board (<code>bond-board</code>), setup wizard, settings and live terminal console for every run.</p>
+  </div>
+  <div class="bond-card">
+    <div class="bond-card-kicker">multiplexer · v0.1.22</div>
+    <h3>hc (herdr-core)</h3>
+    <p>The terminal multiplexer registering each container as an ephemeral machine (<code>bond-&lt;run&gt;</code>) without SSH or open ports.</p>
+  </div>
+  <div class="bond-card">
+    <div class="bond-card-kicker">CLI &amp; harness · v1.18.0</div>
+    <h3>bond</h3>
+    <p>Configures agents per repo (<code>.bond/bond.toml</code>), coordinates worktree teams (<code>bond team</code>), hubs, catalogs and decision memory.</p>
+  </div>
+</div>
+
+## Explore the docs
+
+- **[Getting started](/en/getting-started)** — Install everything with one command (`setup`), complete the 4-step wizard and launch your first run.
+- **[The orchestrator](/en/orquestador)** — Board columns, run states, runner image tool catalog, authentication and security.
+- **[Workstation and teams](/en/puesto-y-equipos)** — Daily workflow with `gru` and minions, `bond team`, loop mode (`bond-app loop`) and handoffs.
+- **[Hubs, catalogs and decisions](/en/hubs-y-decisiones)** — Multi-repo sessions with `hub.toml`, team catalogs and git decision memory.
+- **[CLI reference](/en/referencia)** — Full reference for `bond-orchestrator` and `bond`, file paths and environment variables.
+- **[FAQ &amp; glossary](/en/faq-y-glosario)** — Common architecture questions, local models, security details and key definitions.
+
+::: tip Coming from the previous version?
+If you installed `@jmanuelcorral/bond-app`, `@jmanuelcorral/bond`, Homebrew or standalone binaries, check the [migration guide](/en/migracion): `setup` keeps your `~/.bond-app` config, token and tickets intact.
 :::

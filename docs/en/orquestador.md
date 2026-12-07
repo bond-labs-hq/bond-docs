@@ -4,147 +4,123 @@ title: The orchestrator
 
 # The orchestrator
 
-bond-orchestrator is the product: a local service that turns tickets into agent
-runs. This page describes it in detail; installation lives in
-[Getting started](/en/getting-started).
+`bond-orchestrator` is the local service that turns tickets into isolated agent runs. Everything runs on your machine without an external server: the HTTP API binds strictly to `127.0.0.1:6969`, authenticated by `~/.bond-app/token` (`0600`).
 
-## The idea
+## From ticket to PR
 
-You write a ticket — by hand, from a GitHub or Jira issue, or starting from a PR or a
-remote branch— and drop it on the board. The orchestrator:
+1. **Container isolation**: each run launches a fresh Docker container from `bond-app-runner:p5` as user `runner`, with no host volume mounts and no published ports.
+2. **Clone & setup**: clones the ticket repository (or mounts the entire hub under `/workspace/hub`). When *bondify* is enabled and `.bond/bond.toml` is missing, it runs `bond init --yes` automatically.
+3. **`hc` registration**: registers the container as an `hc` machine (`bond-<run>`) over `docker exec`, streaming live terminals into **Bond** without SSH.
+4. **Host-side delivery**: when you request delivery, the orchestrator runs verification commands, commits the work, pushes **only** the ticket branch from a clean host clone and opens the PR via the provider API. Your GitHub or Azure token never enters the container.
 
-1. Creates an isolated **Docker container** per run (runner image, `runner` user, no
-   host volumes and no published ports).
-2. Clones the ticket's repo (or mounts the whole **hub**: `hub.toml`, one worktree
-   and one agent per repo) and launches the agent with the ticket story.
-3. Registers the container as an **hc** (herdr-core) machine, so you watch and drive
-   the agent's session from Bond without SSH or inbound network.
-4. When the work is done, it **delivers**: verifies, commits, pushes the
-   `feat/<ticket>` branch and opens the PR. The token never reaches the container.
+## The board (`bond-board`)
 
-It assumes a single-user machine: the API listens on loopback only and the credential
-lives in `~/.bond-app/token` (0600).
+Cards flow across five columns mapping internal run states (`RunState`):
 
-## The board
-
-`bond-board` organizes cards in five columns. Each internal run state maps like this:
-
-| Column | Run states | What's happening |
+| Column | Run states (`RunState`) | What's happening |
 | --- | --- | --- |
-| **Ready** | ready, queued, analyzing | Ticket created, queued, or its hub is being analyzed. |
-| **Running** | running, verifying | The agent works or the verification commands run. |
-| **Waiting** | waiting, blocked | It waits for an answer from you (or the run is blocked). |
-| **Finished** | finished, pr_ready | Work done: inspect the console, request delivery, or delete the card. |
-| **Error** | failed | Unrecoverable failure: container, timeout, budget or push/PR. |
+| **Ready** | `ready`, `queued`, `analyzing` | Ticket created, queued for startup or analyzing a hub session. |
+| **Running** | `running`, `verifying` | Agent (or team) actively working, or verification commands running. |
+| **Waiting** | `waiting`, `blocked` | Agent needs your reply (`waiting`), or run is blocked (`blocked`: incomplete hub, expired token, verification failure limit). |
+| **Finished** | `finished`, `pr_ready` | Work completed cleanly. Inspect terminals, request delivery or delete the card. |
+| **Error** | `failed` | Unrecoverable failure: container crash, timeout, budget exhausted or push/PR error. |
 
-### New ticket: what · where · who
+### New ticket: What · Where · Who
 
-The "New ticket" dialog has three blocks:
+- **What (story source)**: manual input, a **GitHub issue** or **Jira Cloud** ("Assigned to me" or free search; Atlassian Document Format is converted to plain text automatically).
+- **Where (repository or hub)**: favorites (`★`), recent repos (`↺`), configured Azure DevOps projects and GitHub search. If the root contains `hub.toml`, intake auto-detects **hub** mode (you can switch it back to "Treat as normal repo").
+- **Who (agent & options)**: primary agent and model; under *Options*: bondify (`bond init`), **Docker in run** (enabled by default for devcontainers), timeout in minutes, USD budget cap and team engine.
 
-- **What**: the story source — manual, a GitHub issue or a Jira issue (with "Assigned
-  to me" or free search). The issue fills the title and story, still editable.
-- **Where**: the repo, separate from the source. The list mixes favorites, recent
-  repos, your Azure DevOps organization's repos and GitHub search. If the repo has a
-  `hub.toml` at its root, intake detects it as a **hub** and the ticket carries one
-  agent per repo of the session.
-- **Who**: the agent and the model. Under "Options": bondify (`bond init`
-  automatically when the repo isn't bondified), Docker in the run (on by default, for
-  devcontainers), timeout and USD cap.
-
-You can also create a ticket from an **open PR or a remote branch** (GitHub or Azure
-Repos): the ticket works on that branch and delivers against its destination.
+::: tip Tickets from an open PR or remote branch
+Paste an open PR URL or remote branch (GitHub or Azure Repos). The orchestrator resolves `head` and `base`, works directly on that branch and delivers via fast-forward push linked to the existing PR (fork PRs and closed/merged PRs are rejected).
+:::
 
 ### Hub runs
 
-If the ticket belongs to a hub (or a list of 2+ repos), the run mounts the hub in
-`/workspace/hub`, **analyzes** the session (unreadable repos, missing branches,
-missing agents…) and, if something is missing, goes **Blocked** with the diagnosis and
-an "Approve fixes" button for whatever has an automatic fix. With the hub complete it
-launches `bond team`: one worktree and one agent per repo.
+For a hub (or a list of 2+ repositories), the run mounts the hub at `/workspace/hub` and performs an initial `analyzing` pass:
 
-### Delivery and deletion
+- Checks repo accessibility, base branches and configured agents.
+- If anything is missing, enters **Blocked** (`hub_incomplete`) with a structured diagnosis and an **"Approve fixes"** button for automated remedies.
+- Once healthy, launches `bond team`: one shared vertical branch, one worktree and one agent per repository.
 
-- **Deliver…** (or `bond-app pr` inside the run): verifies the ticket's commands,
-  commits what the agent left, pushes **only** the ticket branch to the ticket's repo
-  and opens the PR through the GitHub API. If verification fails, the run goes back to
-  Running with the error so the agent retries.
-- **Delete…**: stops and removes the container, the network, the hc machine and the
-  worktrees. If the remote branch isn't integrated into the base yet, it warns and
-  asks for confirmation.
+### Delivery and card deletion
 
-## Agents
+- **Deliver…** (or `bond-app pr` inside the run):
+  1. Runs `verify_commands` as `runner`. Below the consecutive failure limit (default 3), failures return the run to **Running** with command output so the agent can fix them; hitting the limit moves the run to **Waiting** (`verification_failed`).
+  2. Commits pending changes on `feat/<ticket>`.
+  3. Pushes the branch from the host and opens the PR on GitHub or Azure Repos.
+- **Delete…**: stops and removes container, network, `hc` machine and worktrees. In **Finished**, checks whether the remote branch was merged into base and warns before deleting unmerged remote work.
 
-In Settings → Agents you choose between **pi**, **Claude Code**, **Codex**,
-**Copilot** and **Antigravity (agy)**. Each with its own login from the dialog:
+## Commands inside a run (`bond-app`)
 
-- **pi**: model configuration with "Load from provider".
-- **claude**: `claude setup-token` — a one-year token from your subscription,
-  inference only. Without a session the run stays Blocked, saying so.
-- **codex**: your ChatGPT account; login comes back to your own machine only
-  (`127.0.0.1:1455`), without publishing ports.
-- **copilot**: `copilot login --device-code` (code at github.com/login/device).
-- **agy**: Google OAuth; if the token expires mid-run, the run goes to Blocked with
-  the warning.
+Inside the container there is no desktop GUI; instead agents use `bond-app`, talking to the orchestrator over a locked-down channel (`docker exec` + FIFO `/var/run/bond-app/pr.fifo` with a per-run 256-bit token):
 
-Credentials are stored in the orchestrator (SQLite database, 0600) and **reach each
-run over stdin**: they never travel through `docker -e`, arguments or the image.
-Inside the run, agents can delegate: `bond team` and the delegation skills launch
-minions as extra hc terminals of the run's machine (hc manages terminals; the
-orchestrator only sees them via `hc ls`).
-
-### GitHub
-
-In Settings → GitHub, "Use my gh session" reuses `gh auth token` (if gh isn't logged
-in, it opens `gh auth login --web`), or paste a PAT with `repo` (and `workflow` if
-runs touch workflows). Launching a run never asks for a token: it uses the one you
-stored, which enters the container over stdin.
-
-## The runner image
-
-Runs execute in the `bond-app-runner:p5` image, which carries hc, herdr, bond, the
-connected agents and a tool catalog:
-
-- **By default**: essentials (ripgrep, fd, jq, make, build-essential…), search
-  (ast-grep, shellcheck) and shell (zsh, fzf, bat, delta, starship).
-- **Optional**: python (uv), go, rust, java, dotnet, js (pnpm, yarn, bun), db, cloud
-  and docker (Docker-in-Docker for devcontainers).
-
-In Settings → Image you tick groups with their approximate size and "Rebuild" applies
-the selection; while it builds, a bar shows the current step. If the recipe changed
-(new orchestrator version), the image shows as stale until you rebuild.
-
-## Services and startup
-
-`setup` installs the orchestrator as a **user service**: `systemd --user` on Linux
-(`~/.config/systemd/user/bond-orchestrator.service`), `launchd` on macOS (logs in
-`~/.bond-app/orchestrator.log`) or a scheduled task at login on Windows. Bond is the
-frontend: clicking a card of a live run opens that hc machine's space in Bond, with
-the orchestrator as the first tab.
-
-## Command reference
-
-| Command | What it does |
+| In-run command | Purpose |
 | --- | --- |
-| `bond-orchestrator setup` | Idempotent installer: requirements, Bond, hc, bond, orchestrator, token, service and first open of Bond. `--yes`, `--no-service`, `--dry-run`. |
-| `bond-orchestrator update` | Updates orchestrator and bond, restarts the service and warns if the image is stale. |
-| `bond-orchestrator start` | Runs the orchestrator in the foreground (127.0.0.1:6969 by default). |
-| `bond-orchestrator open` | Opens Bond if it isn't open. |
-| `bond-orchestrator status` | Orchestrator and Bond window status (`--json`). |
-| `bond-orchestrator doctor` | Diagnoses requirements without changing anything (`--json`). |
-| `bond-orchestrator service <action>` | `status`, `install`, `start`, `stop`, `restart`, `uninstall` of the user service. |
-| `bond-orchestrator clean` | Removes orphan containers, volumes, networks and captures. |
-| `bond-orchestrator uninstall` | Removes the service and what older versions left; `--purge` also removes `~/.bond-app`. |
-| `bond-orchestrator diagnose` | Packages logs and state without secrets (`--issue` opens an issue). |
+| `bond-app pr` | Triggers verification, commit, host-side push and PR creation for the current run. |
+| `bond-app ask "<question>"` | Sends a teammate's question up to the lead agent (`gru`). |
+| `bond-app answer <n> "<text>"` | Reply from `gru` to teammate question `#n`. |
+| `bond-app loop next --progress yes\|no "<summary>"` | Closes one review iteration in loop mode. |
+| `bond-app loop needs-human "<reason>"` | Pauses the loop and moves the run to **Waiting** requesting human help (e.g., SSO login or product decision). |
+| `bond-app loop finish --result pass\|fail --report <path>` | Ends the loop with pass or fail status. |
 
-The default data directory is `~/.bond-app` (set `BOND_APP_DATA_DIR` to change it).
+## Agents, credentials and shared browser
+
+Under **Settings → Agents**, connect only the agents you use:
+
+- **pi**: visual provider/model picker via **"Load from provider"** (orchestrator proxies `/models` without storing keys in the browser) plus optional prompt-suggestion model (`supi`).
+- **Claude Code (`claude`)**: uses `claude setup-token` (one-year inference-only token, avoiding single-use refresh token collisions across parallel runs).
+- **Codex (`codex`)**: ChatGPT account; OAuth callback returns strictly to `127.0.0.1:1455` on your own machine without publishing container ports.
+- **Copilot (`copilot`)**: device-code flow (`github.com/login/device`).
+- **Antigravity (`agy`)**: Google OAuth (OOB flow); if the token expires mid-run, the supervisor catches it and pauses the run in **Blocked** so you can renew it. On successful completion, refresh token rotations are synced back.
+
+### Integrations: GitHub, Azure Repos and Jira
+
+- **GitHub**: "Use my gh session" reads `gh auth token` or opens `gh auth login --web`.
+- **Azure DevOps**: organization + PAT for cloning, pushing and opening PRs on Azure Repos. With "Available to run agents" enabled, agents receive `AZURE_DEVOPS_ORG_URL`, `AZURE_DEVOPS_PAT` and `AZURE_DEVOPS_EXT_PAT`.
+- **Jira Cloud**: site URL, email and API token verified via `/rest/api/3/myself` (exposing `JIRA_URL`, `JIRA_USERNAME` and `JIRA_API_TOKEN` only when enabled for agents).
+
+### Shared host browser relay
+
+When enabled on a ticket, the orchestrator exposes a browser relay to the host browser with zero firewall holes: each agent opens its own tab, screenshots appear in `~/capturas` and downloads in `~/descargas` (both read-only). If a site asks for login/MFA/CAPTCHA, the agent leaves the tab open and asks you to sign in directly on your screen.
+
+## The runner image (`bond-app-runner:p5`)
+
+Contains `hc`, `herdr`, `bond`, selected agents and modular tool groups configured in **Settings → Image** (plus up to 30 extra Debian packages via `--apt-extra`):
+
+| Group | Included tools | Default | Approx. size |
+| --- | --- | --- | --- |
+| `esenciales` | `ripgrep`, `fd`, `jq`, `yq`, `tree`, `less`, `sqlite3`, `make`, `build-essential`, `python3` + `venv` | Yes | ~480 MB |
+| `busqueda` | `ast-grep`, `shellcheck` | Yes | ~60 MB |
+| `shell` | `zsh` + Oh My Zsh, `fzf`, `bat`, `delta`, `starship` (for the Shell button; agents still run `bash`) | Yes | ~80 MB |
+| `python` | `uv` | No | ~45 MB |
+| `go` | Pinned Go toolchain | No | ~250 MB |
+| `rust` | `rustup` + stable toolchain (minimal profile) | No | ~600 MB |
+| `java` | Temurin 21 + Maven | No | ~400 MB |
+| `dotnet` | .NET SDK | No | ~750 MB |
+| `js` | `pnpm`, `yarn`, `bun` | No | ~100 MB |
+| `db` | `postgresql-client`, `redis-tools` | No | ~30 MB |
+| `cloud` | `azure-cli`, `kubectl`, `terraform` | No | ~1200 MB |
+| `docker` | `docker-ce`, `buildx`, `compose` and devcontainers CLI (`BOND_DIND=1`) | No | ~450 MB |
+| `contexto` | `rtk` OSS (shell output filter hook) and `headroom` (context compression MCP + local proxy for pi) | No | ~1020 MB |
+
+The image carries a recipe fingerprint label (`dev.bond-app.recipe`) and `/opt/runner-agents`. Whenever an update changes the recipe or you change selections, Bond flags the image as **stale** until you click **"Rebuild"**.
+
+## User services
+
+`setup` configures the orchestrator as a user service:
+
+- **Linux**: `systemd --user` unit at `~/.config/systemd/user/bond-orchestrator.service`.
+- **macOS**: `launchd` agent (`io.github.bond-labs-hq.orchestrator`), logs at `~/.bond-app/orchestrator.log`.
+- **Windows**: login scheduled task.
+
+Control it anytime with `bond-orchestrator service status|start|stop|restart|install|uninstall`.
 
 ## Security
 
-- The API listens on **loopback** only; the per-install credential lives in
-  `~/.bond-app/token` (0600).
-- GitHub and agent credentials enter containers **over stdin**, never in the
-  environment, arguments or the image.
-- The delivery push is done by the orchestrator from a clean host repo, holding the
-  token; the agent never sees it.
-- It assumes a **single-user** host: if the orchestrator ever moved to a multi-user
-  host, the token and loopback model would have to be revisited.
+- **Loopback only**: the HTTP server refuses to bind to non-loopback interfaces (`127.0.0.1`, `localhost` or `::1`).
+- **`0600` local token**: 256-bit random token at `~/.bond-app/token`.
+- **Zero secrets in image or Docker env**: credentials enter strictly via `stdin` after container start (`~/.config/bond-app/agent-env.d/*.env` with mode `0600`), never via `docker -e` or CLI flags.
+- **Host-only push token**: the container never holds the GitHub push token; the orchestrator validates the branch and pushes from the host.
+- **Single-user host model**: designed for an individual developer's machine; multi-user hosts would require isolating loopback and token storage.
+- **Docker in run**: tickets requesting devcontainer support run `--privileged` with an isolated anonymous `/var/lib/docker` volume (the host Docker socket is never mounted).

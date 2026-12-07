@@ -1,24 +1,45 @@
-import { defineConfig } from "vitepress";
+import { defineConfig, type DefaultTheme } from "vitepress";
 
-// Web de bond-docs: castellano en la raíz, inglés en /en/. La fuente es este docs/;
-// VitePress comprueba los enlaces internos al construir (un enlace roto falla el build).
-const navEs = [
+const REPO_DOCS = "https://github.com/bond-labs-hq/bond-docs";
+const REPO_ORCH = "https://github.com/bond-labs-hq/bond-orchestrator";
+
+const navEs: DefaultTheme.NavItem[] = [
 	{ text: "Primeros pasos", link: "/getting-started" },
 	{ text: "Orquestador", link: "/orquestador" },
-	{ text: "Piezas", link: "/piezas" },
+	{
+		text: "Guías",
+		items: [
+			{ text: "Las piezas", link: "/piezas" },
+			{ text: "Puesto y equipos", link: "/puesto-y-equipos" },
+			{ text: "Hubs y decisiones", link: "/hubs-y-decisiones" },
+			{ text: "Migración", link: "/migracion" },
+		],
+	},
+	{ text: "Referencia", link: "/referencia" },
+	{ text: "FAQ", link: "/faq-y-glosario" },
 	{ text: "Novedades", link: "/novedades" },
 ];
 
-const navEn = [
-	{ text: "Getting started", link: "/getting-started" },
-	{ text: "Orchestrator", link: "/orquestador" },
-	{ text: "Pieces", link: "/piezas" },
-	{ text: "What's new", link: "/novedades" },
+const navEn: DefaultTheme.NavItem[] = [
+	{ text: "Getting started", link: "/en/getting-started" },
+	{ text: "Orchestrator", link: "/en/orquestador" },
+	{
+		text: "Guides",
+		items: [
+			{ text: "The pieces", link: "/en/piezas" },
+			{ text: "Workstation & teams", link: "/en/puesto-y-equipos" },
+			{ text: "Hubs & decisions", link: "/en/hubs-y-decisiones" },
+			{ text: "Migration", link: "/en/migracion" },
+		],
+	},
+	{ text: "Reference", link: "/en/referencia" },
+	{ text: "FAQ", link: "/en/faq-y-glosario" },
+	{ text: "What's new", link: "/en/novedades" },
 ];
 
-const sidebarEs = [
+const sidebarEs: DefaultTheme.SidebarItem[] = [
 	{
-		text: "Guía",
+		text: "Empezar",
 		items: [
 			{ text: "Primeros pasos", link: "/getting-started" },
 			{ text: "El orquestador", link: "/orquestador" },
@@ -26,8 +47,17 @@ const sidebarEs = [
 		],
 	},
 	{
+		text: "Trabajo y equipos",
+		items: [
+			{ text: "Puesto de trabajo y equipos", link: "/puesto-y-equipos" },
+			{ text: "Hubs, catálogos y decisiones", link: "/hubs-y-decisiones" },
+		],
+	},
+	{
 		text: "Referencia",
 		items: [
+			{ text: "Referencia CLI y config", link: "/referencia" },
+			{ text: "FAQ y glosario", link: "/faq-y-glosario" },
 			{ text: "Migración", link: "/migracion" },
 			{ text: "Troubleshooting", link: "/troubleshooting" },
 			{ text: "Novedades", link: "/novedades" },
@@ -35,49 +65,128 @@ const sidebarEs = [
 	},
 ];
 
-const sidebarEn = [
+const sidebarEn: DefaultTheme.SidebarItem[] = [
 	{
-		text: "Guide",
+		text: "Get started",
 		items: [
-			{ text: "Getting started", link: "/getting-started" },
-			{ text: "The orchestrator", link: "/orquestador" },
-			{ text: "The pieces", link: "/piezas" },
+			{ text: "Getting started", link: "/en/getting-started" },
+			{ text: "The orchestrator", link: "/en/orquestador" },
+			{ text: "The pieces", link: "/en/piezas" },
+		],
+	},
+	{
+		text: "Workflow & teams",
+		items: [
+			{ text: "Workstation & teams", link: "/en/puesto-y-equipos" },
+			{ text: "Hubs, catalogs & decisions", link: "/en/hubs-y-decisiones" },
 		],
 	},
 	{
 		text: "Reference",
 		items: [
-			{ text: "Migration", link: "/migracion" },
-			{ text: "Troubleshooting", link: "/troubleshooting" },
-			{ text: "What's new", link: "/novedades" },
+			{ text: "CLI & config reference", link: "/en/referencia" },
+			{ text: "FAQ & glossary", link: "/en/faq-y-glosario" },
+			{ text: "Migration", link: "/en/migracion" },
+			{ text: "Troubleshooting", link: "/en/troubleshooting" },
+			{ text: "What's new", link: "/en/novedades" },
 		],
 	},
 ];
 
 export default defineConfig({
 	base: "/bond-docs/",
+	cleanUrls: true,
+	appearance: "dark",
+	srcExclude: ["decisions/**"],
 	lang: "es",
 	title: "bond",
 	description:
 		"bond-orchestrator: lanza tickets en runs aislados, un contenedor Docker por run y un agente por repo. bond, hc y la app de escritorio Bond son las piezas.",
-	head: [["link", { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }]],
+	head: [
+		["link", { rel: "icon", type: "image/svg+xml", href: "/bond-docs/favicon.svg" }],
+		["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
+		["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" }],
+		[
+			"link",
+			{
+				rel: "stylesheet",
+				href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+			},
+		],
+		["meta", { property: "og:type", content: "website" }],
+		["meta", { property: "og:site_name", content: "bond" }],
+		["meta", { name: "twitter:card", content: "summary_large_image" }],
+	],
 	themeConfig: {
-		// logo según el modo (claro/oscuro) que elija la persona
-		logo: { light: "/logo-light.svg", dark: "/logo-dark.svg" },
+		logo: { light: "/logo-light.svg", dark: "/logo-dark.svg", alt: "bond" },
+		siteTitle: false,
 		socialLinks: [{ icon: "github", link: "https://github.com/bond-labs-hq" }],
 		externalLinkIcon: true,
-		search: { provider: "local" },
+		search: {
+			provider: "local",
+			options: {
+				locales: {
+					root: {
+						translations: {
+							button: { buttonText: "Buscar", buttonAriaLabel: "Buscar" },
+							modal: {
+								noResultsText: "Sin resultados para",
+								resetButtonTitle: "Borrar búsqueda",
+								footer: { selectText: "elegir", navigateText: "moverse", closeText: "cerrar" },
+							},
+						},
+					},
+				},
+			},
+		},
 	},
 	locales: {
 		root: {
 			label: "Español",
 			lang: "es",
-			themeConfig: { nav: navEs, sidebar: sidebarEs },
+			themeConfig: {
+				nav: navEs,
+				sidebar: sidebarEs,
+				outline: { level: [2, 3], label: "En esta página" },
+				docFooter: { prev: "Anterior", next: "Siguiente" },
+				darkModeSwitchLabel: "Tema",
+				lightModeSwitchTitle: "Cambiar a claro",
+				darkModeSwitchTitle: "Cambiar a oscuro",
+				sidebarMenuLabel: "Menú",
+				returnToTopLabel: "Volver arriba",
+				langMenuLabel: "Idioma",
+				editLink: {
+					pattern: `${REPO_DOCS}/edit/main/docs/:path`,
+					text: "Editar esta página en GitHub",
+				},
+				notFound: {
+					title: "Esta página no existe",
+					quote: "Puede que se haya movido o renombrado.",
+					linkText: "Volver al inicio",
+				},
+				footer: {
+					message: `MIT · <a href="${REPO_ORCH}">bond-orchestrator</a> · <a href="https://github.com/bond-labs-hq/bond">bond CLI</a> · <a href="https://github.com/bond-labs-hq/bond-app">Bond app</a>`,
+					copyright: "bond · 007 · licence to code",
+				},
+			},
 		},
 		en: {
 			label: "English",
 			lang: "en-US",
-			themeConfig: { nav: navEn, sidebar: sidebarEn },
+			link: "/en/",
+			themeConfig: {
+				nav: navEn,
+				sidebar: sidebarEn,
+				outline: { level: [2, 3], label: "On this page" },
+				editLink: {
+					pattern: `${REPO_DOCS}/edit/main/docs/:path`,
+					text: "Edit this page on GitHub",
+				},
+				footer: {
+					message: `MIT · <a href="${REPO_ORCH}">bond-orchestrator</a> · <a href="https://github.com/bond-labs-hq/bond">bond CLI</a> · <a href="https://github.com/bond-labs-hq/bond-app">Bond app</a>`,
+					copyright: "bond · 007 · licence to code",
+				},
+			},
 		},
 	},
 });
