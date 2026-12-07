@@ -1,0 +1,14 @@
+{
+  "name": "bond-docs",
+  "private": true,
+  "description": "Web y documentación de bond-orchestrator (GitHub Pages): VitePress sobre docs/ (castellano) y docs/en/ (inglés)",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}
