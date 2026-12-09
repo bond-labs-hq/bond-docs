@@ -1,11 +1,11 @@
 ---
 id: "2026-12-09-alinear-logotipo-svg-paleta-y-esquema-del-hero-con-bond-app"
 title: "Alinear logotipo SVG, paleta y esquema del hero con bond-app"
-status: "proposed"
+status: "accepted"
 date: "2026-12-09"
 decided_by: "user"
-accepted_by: ""
-accepted_via: ""
+accepted_by: "El usuario: «si, confirmalo como bueno y haz push de main» (tras ver el rediseño en http://127.0.0.1:37317/bond-docs/)"
+accepted_via: "user"
 supersedes: ""
 superseded_by: ""
 links:

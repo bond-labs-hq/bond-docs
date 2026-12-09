@@ -1,11 +1,11 @@
 ---
 id: "2026-12-07-nuevo-logotipo-vectorial-puro-en-svg-para-logo-favicon-y-og"
 title: "Nuevo logotipo vectorial puro en SVG para logo, favicon y og"
-status: "proposed"
+status: "accepted"
 date: "2026-12-07"
 decided_by: "user"
-accepted_by: ""
-accepted_via: ""
+accepted_by: "El usuario: «si, confirmalo como bueno y haz push de main» (tras ver el rediseño en http://127.0.0.1:37317/bond-docs/)"
+accepted_via: "user"
 supersedes: ""
 superseded_by: ""
 links:
