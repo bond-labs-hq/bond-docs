@@ -47,7 +47,9 @@ El diálogo «Nuevo ticket» tiene tres bloques:
   por repo de la sesión.
 - **Quién**: el agente y el modelo. En «Opciones»: bondificar (`bond init` automático
   si el repo no está bondificado), Docker en el run (por defecto, para devcontainers),
-  timeout y tope USD.
+  timeout, tope USD y **memoria del contenedor** (GiB enteros, 2–64; vacío = la del
+  orquestador). La memoria se cambia después desde el menú «⋯» de la tarjeta, y con
+  un run vivo se aplica en caliente sin reiniciar.
 
 También puedes crear un ticket desde una **PR abierta o una rama remota** (GitHub o
 Azure Repos): el ticket trabaja sobre esa rama y entrega contra su destino.
