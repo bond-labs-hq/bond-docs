@@ -4,63 +4,56 @@ title: Troubleshooting
 
 # Troubleshooting
 
-## First, a diagnosis
+When a run refuses to start or stalls, begin with an automated diagnostic check before editing files by hand.
+
+## First, run diagnostics
 
 ```sh
-bond-orchestrator doctor   # orchestrator requirements, with the per-platform fix
-bond doctor                # the bond installation and everything outside it
+bond-orchestrator doctor   # orchestrator requirements with exact per-platform fixes
+bond doctor                # global bond install, agents, MCPs, catalogs, hub & decisions
 ```
 
-Both exit 1 on failure and give the exact fix for your platform. To report a problem:
-`bond-orchestrator diagnose --issue` (packages logs, versions and recent runs without
-secrets, and opens an issue).
+Both exit `1` on mandatory check failures and print the exact remedy for Linux, macOS or Windows (`bond doctor --quick` skips slow network/MCP checks).
 
-## The run doesn't start or stays Blocked
+To bundle a redacted diagnostic archive (orchestrator and Bond logs, `doctor` output, versions and recent runs):
 
-The card says why. The most common:
+```sh
+bond-orchestrator diagnose --issue
+```
 
-- **No gh credential**: launching a run is rejected without a GitHub token.
-  Settings → GitHub → "Use my gh session" (or paste a PAT).
-- **Agent without a session**: claude, codex, copilot and agy need their login in
-  Settings → Agents ("Connect"). Without it the run stays Blocked with the exact
-  warning.
-- **Docker in the run without the image**: if the ticket asks for Docker (default)
-  and the image lacks the `docker` group, the run blocks. "Rebuild" from Settings →
-  Image.
-- **Incomplete hub** (`hub_incomplete`): the hub analysis found unreadable repos,
-  missing branches or missing agents. The card shows the diagnosis; "Approve fixes…"
-  applies the automatic ones and "Unlock…" retries.
+## Run fails to start or stays Blocked
 
-## The run stays in Waiting
+The card in **Bond** explains the exact cause:
 
-- **Failed verification**: the ticket's verification commands hit the retry limit;
-  look at the output on the card and fix or unlock.
-- **The agent exited**: the orchestrator relaunches it in a new terminal and tells
-  you; if the agent was asking something, answer from the run's console.
+- **Missing GitHub credential**: launching a run is rejected without a stored GitHub token. Open **Settings → GitHub → "Use my gh session"** (or paste a PAT).
+- **Agent missing session or expired token**: `claude`, `codex`, `copilot` and `agy` require login in **Settings → Agents → "Connect"**. If an `agy` or `claude` token expires mid-run, the supervisor moves the card to **Blocked** so you can renew it.
+- **Docker in run missing from image**: tickets enable "Docker in run" by default. If your image was built without the `docker` group, tick `docker` under **Settings → Image** and click **"Rebuild"**.
+- **Incomplete hub (`hub_incomplete`)**: hub analysis detected unreadable repos, missing base branches or unconfigured agents. The card shows the diagnosis and **"Approve fixes…"** for automated remedies.
 
-## Docker
+## Run stays in Waiting
 
-- `setup` requires Docker **usable without `sudo`**: if it fails, add your user to
-  the `docker` group (Linux) or start Docker Desktop (macOS/Windows).
-- Runs publish no ports and mount no host socket; the ones that asked for "Docker in
-  the run" start their own isolated dockerd.
+- **Failed verification (`verification_failed`)**: `verify_commands` failed 3 consecutive times. Check command output on the card and click **"Unlock…"** or fix the commands.
+- **Agent exited**: if the lead agent process exited unexpectedly, the orchestrator moves the run to **Waiting**, relaunches it in a fresh terminal and notifies you.
+- **Human input in loop (`needs-human`)**: the agent paused the loop asking for a shared browser SSO login or a product decision; sign in or reply and unlock the card.
 
-## Installation
+## Docker and resources
 
-- **`bond` comes from Homebrew or a loose binary**: `setup` and `update` don't touch
-  it; remove it (the warning says how) and let npm manage `@bond-labs-hq/bond`.
-- **Old packages left behind**: `setup` uninstalls `@jmanuelcorral/bond-app` and
-  `@jmanuelcorral/bond`; if the host `bond-app` command still answers, check your
-  `PATH`.
-- **Port 6969 is taken**: the orchestrator listens on `127.0.0.1:6969` by default;
-  `bond-orchestrator start --port <port>` changes it (the board doesn't follow a
-  non-default port).
-- **The image shows as stale**: the recipe changed with the last update; "Rebuild"
-  from Settings → Image.
+- **`setup` fails on Docker**: Docker must work without `sudo` (on Linux run `sudo usermod -aG docker $USER` and re-login; on macOS/Windows start Docker Desktop).
+- **Orphaned containers after a crash**: `bond-orchestrator clean` (inspect first with `--dry-run`) removes dangling containers, networks and volumes.
+- **Container resource limits**: tune defaults via `BOND_APP_CPUS`, `BOND_APP_MEMORY` and `BOND_APP_PIDS_LIMIT`.
 
-## Where do I ask?
+## Installation, ports and local workstation
 
-Each piece's issues live in its repo in the organization:
-[bond-orchestrator](https://github.com/bond-labs-hq/bond-orchestrator/issues),
-[bond](https://github.com/bond-labs-hq/bond/issues) and
-[bond-app](https://github.com/bond-labs-hq/bond-app/issues).
+- **`bond` came from Homebrew or a loose binary**: `setup` and `update` won't remove it automatically; uninstall it as instructed so npm manages `@bond-labs-hq/bond`.
+- **Old `bond-app` CLI still responds on host**: `setup` uninstalls `@jmanuelcorral/bond-app` and `@jmanuelcorral/bond`; if it still resolves, check `which -a bond-app` in your `PATH`.
+- **Port `6969` already in use**: `bond-orchestrator start --port <port>` changes the listen port (note that Bond's built-in mods query `127.0.0.1:6969` by default).
+- **Image marked stale**: `runner/` changed after an update or `/opt/runner-agents` is missing a selected group/agent. Click **"Rebuild"** in **Settings → Image**.
+- **Agent stuck as `unknown` in local Herdr**: inspect `bond status`, `herdr status` and `herdr agent explain <pane>`; usually `bond setup` restores the missing integration.
+
+## Where to file issues
+
+Each piece tracks issues in its own GitHub repository:
+
+- [bond-orchestrator/issues](https://github.com/bond-labs-hq/bond-orchestrator/issues)
+- [bond/issues](https://github.com/bond-labs-hq/bond/issues)
+- [bond-app/issues](https://github.com/bond-labs-hq/bond-app/issues)

@@ -1,59 +1,64 @@
+---
+title: Primeros pasos
+---
+
 # Primeros pasos
 
-Instala bond-orchestrator en tu máquina y lanza tu primer run.
+Pasa de una máquina limpia a tener tu primer run ejecutándose en un contenedor aislado y entregando una PR.
 
 ## Requisitos
 
-- **Node 22.15 o posterior** y **Docker** usable sin `sudo`.
-- Linux `x86_64`/`arm64`, macOS (Apple Silicon) o Windows `x86_64` con Docker Desktop.
+- **Node 22.15 o posterior** (con `npm` / `npx`).
+- **Docker** usable sin `sudo`: en Linux añade tu usuario al grupo `docker`; en macOS (Apple Silicon) y Windows `x86_64`, basta tener Docker Desktop en marcha.
+- **GitHub CLI (`gh`)** opcional (muy cómodo para reutilizar tu sesión en Ajustes → GitHub).
 
 ## Instalación
 
-Con un solo comando (idempotente: puedes relanzarlo las veces que haga falta):
+Un solo comando idempotente prepara todo — puedes relanzarlo cuando quieras reparar o actualizar la instalación:
 
 ```sh
 npx -y @bond-labs-hq/bond-orchestrator@latest setup
 ```
 
-`setup` comprueba los requisitos, instala **Bond** (la app de escritorio), **hc**
-(herdr-core), **bond** y el propio orquestador, prepara `~/.bond-app` con su token,
-instala el orquestador como servicio de usuario (`systemd --user` en Linux, `launchd`
-en macOS, tarea programada en Windows) y abre Bond.
+`setup` realiza estos pasos por ti:
 
-> ¿Tienes ya la versión antigua (`@jmanuelcorral/*`)? No hay que desinstalar nada a
-> mano: [la guía de migración](/migracion) explica cómo pasa `setup` por tu instalación.
+1. Comprueba Node y que Docker responde sin `sudo`.
+2. Instala o actualiza **Bond** (la app de escritorio), **hc** (`herdr-core`) verificando los checksums SHA-256 de sus manifiestos, **bond** (`@bond-labs-hq/bond`) y el propio `bond-orchestrator`.
+3. Prepara `~/.bond-app` con su base SQLite y genera el token local (`0600`).
+4. Instala el orquestador como servicio de usuario (`systemd --user` en Linux, `launchd` en macOS o tarea programada en Windows).
+5. Abre **Bond** en el layout `bond`.
+
+::: tip ¿Tenías la versión anterior (`@jmanuelcorral/*`)?
+No desinstales nada a mano: [la guía de migración](/migracion) explica cómo `setup` sustituye los paquetes antiguos y conserva tus tickets y configuración en `~/.bond-app`.
+:::
 
 ## El asistente de primera configuración
 
-Al abrir el tablero, si la configuración no está completa aparece el asistente: el
-mismo diálogo de Ajustes recorrido en cuatro pasos.
+Al abrir **Bond** por primera vez (o cuando falta algo imprescindible), aparece el asistente integrado —el mismo diálogo de Ajustes recorrido en cuatro pasos—:
 
-1. **Agentes**: añade los agentes que uses — pi, Claude Code, Codex, Copilot o
-   Antigravity (agy) — y conecta los que pidan login. Hacen falta al menos un agente
-   elegido y otro con credencial.
-2. **GitHub**: «Usar mi sesión de gh» guarda el token de `gh auth token` (si gh no
-   tiene sesión, «Iniciar sesión en gh» la abre); o pega un PAT de GitHub.
-3. **Azure DevOps y Jira** (opcional, saltable): solo hacen falta si tus tickets van
-   a vivir ahí.
-4. **Imagen**: construye la imagen del runner. Sin ella no arranca ningún run; la
-   primera vez tarda (descarga e instala los agentes y las herramientas).
+1. **Agentes**: añade los agentes que uses —**pi**, **Claude Code**, **Codex**, **Copilot** o **Antigravity (`agy`)**— y completa el login de los que lo necesiten. Hace falta al menos un agente elegido y con credencial válida.
+2. **GitHub**: pulsa **«Usar mi sesión de gh»** para reutilizar `gh auth token` (si `gh` no tiene sesión, «Iniciar sesión en gh» abre el login web), o pega un PAT con permisos `repo` (y `workflow` si tus runs tocan workflows).
+3. **Azure DevOps y Jira** *(opcional, saltable)*: solo necesarios si tus repos viven en Azure Repos o quieres importar historias desde Jira Cloud.
+4. **Imagen**: construye la imagen Docker `bond-app-runner:p5` eligiendo los grupos de herramientas que necesites. La primera compilación tarda unos minutos porque descarga agentes y utilidades.
+
+::: info Reabrir el asistente
+Si cierras el asistente con `Esc` o quieres repetirlo más tarde, lo tienes en **Ajustes → Avanzado**.
+:::
 
 ## Tu primer run
 
-1. Abre Bond: el tablero tiene cinco columnas (**Ready**, **Running**, **Waiting**,
-   **Finished**, **Error**).
-2. Crea un ticket con «+ Ticket» (o arrastra una issue): elige el origen (a mano,
-   una issue de GitHub o de Jira), el repo y la rama base, y el agente.
-3. Arrástralo a **Running**: nace el contenedor del run, clona tu repo y lanza al
-   agente con la historia del ticket.
-4. Pulsa la tarjeta para ver la sesión del agente en la consola de Bond. Si quieres
-   meter mano, escríbele desde ahí.
-5. Cuando termine, el run pasa a **Finished**. Pídele la entrega («Entregar…» en la
-   tarjeta, o `bond-app pr` en la terminal del run): el orquestador verifica, hace
-   commit, empuja la rama `feat/<ticket>` y abre la PR.
+1. En **Bond**, el tablero (`bond-board`) muestra cinco columnas: **Ready**, **Running**, **Waiting**, **Finished** y **Error**.
+2. Pulsa **«+ Ticket»** y rellena los tres bloques:
+   - **Qué**: escribe la historia a mano, elige una issue de GitHub/Jira o parte de una PR/rama remota abierta.
+   - **Dónde**: selecciona el repositorio y la rama base (si el repo tiene `hub.toml`, Bond lo detecta como hub).
+   - **Quién**: elige el agente (y modelo si aplica) y, en *Opciones*, si quieres bondificar el repo automáticamente, activar Docker-in-Docker, timeout o tope de presupuesto en USD.
+3. Arrastra la tarjeta a **Running** (o lánzala desde el botón de la tarjeta): el orquestador crea el contenedor, clona el repo, inyecta tus credenciales por `stdin` y arranca al agente.
+4. Pulsa la tarjeta para abrir la consola en vivo de ese run. Puedes ver a `gru` trabajar, abrir los paneles de sus delegados (`t2`, `t3`…) o escribirle directamente.
+5. Cuando el agente termine, el run pasa a **Finished**. Pide la entrega con **«Entregar…»** (o deja que el agente ejecute `bond-app pr` dentro del run): el orquestador ejecuta los comandos de verificación, commitea, empuja la rama `feat/<ticket>` desde el host y abre la PR.
 
-¿Se quedó parado en **Waiting** o **Blocked**? La tarjeta dice por qué y «Desbloquear…»
-le manda un mensaje al agente y lo relanza.
+::: warning Si el run se queda en Waiting o Blocked
+La propia tarjeta explica el motivo exacto (por ejemplo, una pregunta del agente, un fallo tras agotar reintentos de verificación o una credencial caducada). Con **«Desbloquear…»** puedes enviar un mensaje al agente y relanzarlo.
+:::
 
 ## Actualizar
 
@@ -61,12 +66,11 @@ le manda un mensaje al agente y lo relanza.
 bond-orchestrator update
 ```
 
-Actualiza el orquestador y bond, sustituye el servicio de usuario si cambió y avisa si
-la receta de la imagen runner quedó desactualizada (entonces, «Reconstruir» desde
-Ajustes → Imagen).
+Actualiza `@bond-labs-hq/bond-orchestrator` y `@bond-labs-hq/bond` vía npm, reinicia el servicio de usuario si cambió y te avisa si la receta de la imagen runner quedó desactualizada (en ese caso, pulsa **«Reconstruir»** en **Ajustes → Imagen**).
 
-## ¿Qué sigue?
+## Siguientes pasos
 
-- [El orquestador](/orquestador) — el producto en detalle: tablero, runs, agentes, imagen y CLI.
-- [Las piezas](/piezas) — bond, hc y la app Bond, y cómo encajan.
-- [Troubleshooting](/troubleshooting).
+- [El orquestador](/orquestador) — Tablero, estados del run, catálogo de herramientas de la imagen y modelo de seguridad.
+- [Las piezas](/piezas) — Cómo encajan `bond`, `hc` y `Bond`.
+- [Puesto de trabajo y equipos](/puesto-y-equipos) — Trabajo diario en terminal, `bond team` y modo bucle (`bond-app loop`).
+- [Hubs, catálogos y decisiones](/hubs-y-decisiones) — Trabajo multi-repo, catálogos compartidos y memoria de decisiones.
