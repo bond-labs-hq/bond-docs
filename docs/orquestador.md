@@ -29,7 +29,7 @@ Las tarjetas avanzan por cinco columnas. Cada columna agrupa uno o varios estado
 
 - **Qué (origen de la historia)**: redactada a mano, importada de una **issue de GitHub** o de **Jira Cloud** (con filtro *«Asignadas a mí»* o búsqueda libre; la descripción en Atlassian Document Format se convierte automáticamente a texto plano).
 - **Dónde (repositorio o hub)**: lista unificada de favoritos (`★`), repos recientes (`↺`), proyectos de Azure DevOps configurados y búsqueda en GitHub. Si la raíz contiene `hub.toml`, el alta detecta automáticamente el modo **hub** (puedes forzar «Tratarlo como repo normal» si lo prefieres).
-- **Quién (agente y opciones)**: agente principal y modelo; bajo *Opciones*: bondificar (`bond init` automático), **Docker en el run** (activado por defecto para devcontainers), timeout en minutos, tope de presupuesto en USD y motor del equipo.
+- **Quién (agente y opciones)**: agente principal y modelo; bajo *Opciones*: bondificar (`bond init` automático), **Docker en el run** (activado por defecto para devcontainers), timeout en minutos, tope de presupuesto en USD, **memoria del contenedor** (GiB enteros, 2–64; vacío = la del orquestador) y motor del equipo. La memoria se cambia después desde el menú «⋯» de la tarjeta y, con un run vivo, se aplica en caliente sin reiniciar.
 
 ::: tip Tickets desde PR abierta o rama remota
 También puedes pegar la URL de una PR abierta o una rama remota (GitHub o Azure Repos). El orquestador resuelve la rama origen (`head`) y destino (`base`), trabaja directamente sobre esa rama y entrega haciendo push fast-forward y enlazando la PR existente (no admite PRs de forks ni PRs ya cerradas).

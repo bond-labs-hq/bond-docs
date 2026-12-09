@@ -29,7 +29,7 @@ Cards flow across five columns mapping internal run states (`RunState`):
 
 - **What (story source)**: manual input, a **GitHub issue** or **Jira Cloud** ("Assigned to me" or free search; Atlassian Document Format is converted to plain text automatically).
 - **Where (repository or hub)**: favorites (`★`), recent repos (`↺`), configured Azure DevOps projects and GitHub search. If the root contains `hub.toml`, intake auto-detects **hub** mode (you can switch it back to "Treat as normal repo").
-- **Who (agent & options)**: primary agent and model; under *Options*: bondify (`bond init`), **Docker in run** (enabled by default for devcontainers), timeout in minutes, USD budget cap and team engine.
+- **Who (agent & options)**: primary agent and model; under *Options*: bondify (`bond init`), **Docker in run** (enabled by default for devcontainers), timeout in minutes, USD budget cap, the **container's memory** (whole GiB, 2–64; empty = the orchestrator's) and team engine. Memory changes later from the card's «⋯» menu and, with a live run, applies on the fly without a restart.
 
 ::: tip Tickets from an open PR or remote branch
 Paste an open PR URL or remote branch (GitHub or Azure Repos). The orchestrator resolves `head` and `base`, works directly on that branch and delivers via fast-forward push linked to the existing PR (fork PRs and closed/merged PRs are rejected).

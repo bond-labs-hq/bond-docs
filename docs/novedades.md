@@ -4,6 +4,19 @@ title: Novedades
 
 # Novedades
 
+## 2026-12-09: memoria de contenedor por ticket
+
+Cada ticket puede llevar su propio tamaño de memoria para el contenedor del run:
+
+- En el formulario de **Nuevo ticket**, el campo **«Memoria GiB»** (vacío = la memoria
+  del orquestador, `BOND_APP_MEMORY`). Rango de 2 a 64 GiB enteros.
+- En la tarjeta, el menú **«⋯» → «Memoria del contenedor…»**: presets de 2 a 64 GiB
+  o «por defecto». Con un run vivo el cambio se aplica **en caliente** al contenedor
+  (`docker update`, sin reiniciar); sin run, se aplica al lanzarlo.
+
+Llega con Bond 1.2.0 y bond-orchestrator 0.6.0; el fix de subida en caliente
+(chocaba con `--memory-swap` de docker) va en 0.6.2.
+
 ## 2026-12-07: nueva etapa en `bond-labs-hq`
 
 El ecosistema evoluciona de una CLI local centrada en Herdr clásico a una arquitectura modular con runs aislados en Docker y app de escritorio propia:
@@ -16,13 +29,13 @@ El ecosistema evoluciona de una CLI local centrada en Herdr clásico a una arqui
 
 Si vienes de la versión anterior, consulta la [guía de migración](/migracion).
 
-## Versiones de referencia (comprobadas el 2026-12-07)
+## Versiones de referencia (comprobadas el 2026-12-09)
 
 | Pieza | Versión | Repositorio |
 | --- | --- | --- |
-| `bond-orchestrator` | `0.5.0` | [bond-labs-hq/bond-orchestrator](https://github.com/bond-labs-hq/bond-orchestrator) |
+| `bond-orchestrator` | `0.6.2` | [bond-labs-hq/bond-orchestrator](https://github.com/bond-labs-hq/bond-orchestrator) |
 | `bond` (CLI) | `1.18.0` | [bond-labs-hq/bond](https://github.com/bond-labs-hq/bond) |
-| **Bond** (`bond-app`) | `1.1.0` | [bond-labs-hq/bond-app](https://github.com/bond-labs-hq/bond-app) |
-| `hc` (`herdr-core`) | `0.1.22` (fijado en runner) | [herdr.dev](https://herdr.dev) |
+| **Bond** (`bond-app`) | `1.2.1` | [bond-labs-hq/bond-app](https://github.com/bond-labs-hq/bond-app) |
+| `hc` (`herdr-core`) | `0.1.22` (fijado en la imagen runner) | [herdr.dev](https://herdr.dev) |
 
 Para mantenerte al día: `bond-orchestrator update` actualiza el orquestador y `bond`, mientras que **Bond** se actualiza desde sus releases con verificación SHA-256.
