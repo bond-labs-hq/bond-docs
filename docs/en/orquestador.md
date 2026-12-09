@@ -49,7 +49,9 @@ The "New ticket" dialog has three blocks:
   agent per repo of the session.
 - **Who**: the agent and the model. Under "Options": bondify (`bond init`
   automatically when the repo isn't bondified), Docker in the run (on by default, for
-  devcontainers), timeout and USD cap.
+  devcontainers), timeout, USD cap and the **container's memory** (whole GiB, 2–64;
+  empty = the orchestrator's). Memory changes later from the card's «⋯» menu, and with
+  a live run it applies on the fly without a restart.
 
 You can also create a ticket from an **open PR or a remote branch** (GitHub or Azure
 Repos): the ticket works on that branch and delivers against its destination.
