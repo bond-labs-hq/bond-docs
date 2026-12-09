@@ -72,7 +72,7 @@ No hace falta instalar un monólito ni atarte a un único modelo: cuatro piezas 
     <p>El motor en segundo plano. Gestiona la cola de tickets, los contenedores Docker, la verificación, el canal FIFO de entrega y el push con tu token de GitHub o Azure.</p>
   </div>
   <div class="bond-card">
-    <div class="bond-card-kicker">app de escritorio · v1.1.0</div>
+    <div class="bond-card-kicker">app de escritorio · v1.2.1</div>
     <h3>Bond</h3>
     <p>Tu interfaz gráfica: tablero Kanban de 5 columnas (<code>bond-board</code>), asistente inicial, ajustes y consola en vivo conectada a las terminales de cada run.</p>
   </div>

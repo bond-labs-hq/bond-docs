@@ -4,7 +4,7 @@ title: Referencia CLI y configuración
 
 # Referencia CLI y configuración
 
-Referencia completa de los comandos de **`bond-orchestrator`** (`0.5.0`) y **`bond`** (`1.18.0`), dónde viven sus ficheros y qué variables de entorno reconocen.
+Referencia completa de los comandos de **`bond-orchestrator`** (`0.6.2`) y **`bond`** (`1.18.0`), dónde viven sus ficheros y qué variables de entorno reconocen.
 
 ## CLI `bond-orchestrator`
 

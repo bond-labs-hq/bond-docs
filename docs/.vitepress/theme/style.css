@@ -437,28 +437,32 @@
 	border: 1px solid var(--vp-c-divider);
 }
 
-/* Custom containers */
+/* Custom containers: borde completo + fondo tintado por tipo
+   (en vez de la barra lateral de 4px, marcada como antipatrón). */
 .vp-doc .custom-block {
 	border-radius: 12px;
-	border-left-width: 4px;
-	border-left-style: solid;
+	border: 1px solid var(--vp-c-divider);
 	padding: 16px 18px;
 }
 
 .vp-doc .custom-block.tip {
-	border-left-color: var(--vp-c-brand-1);
+	background-color: color-mix(in srgb, var(--vp-c-brand-1) 7%, transparent);
+	border-color: color-mix(in srgb, var(--vp-c-brand-1) 30%, var(--vp-c-divider));
 }
 
 .vp-doc .custom-block.warning {
-	border-left-color: #f59e0b;
+	background-color: color-mix(in srgb, #f59e0b 7%, transparent);
+	border-color: color-mix(in srgb, #f59e0b 35%, var(--vp-c-divider));
 }
 
 .vp-doc .custom-block.danger {
-	border-left-color: #ef4444;
+	background-color: color-mix(in srgb, #ef4444 7%, transparent);
+	border-color: color-mix(in srgb, #ef4444 35%, var(--vp-c-divider));
 }
 
 .vp-doc .custom-block.info {
-	border-left-color: var(--vp-c-brand-2);
+	background-color: color-mix(in srgb, var(--vp-c-brand-2) 7%, transparent);
+	border-color: color-mix(in srgb, var(--vp-c-brand-2) 30%, var(--vp-c-divider));
 }
 
 /* Tables */
@@ -482,6 +486,27 @@
 
 .vp-doc tr:hover td {
 	background-color: rgba(148, 163, 184, 0.05);
+}
+
+/* En tablas de 3 columnas, los chips de opciones (2ª columna) no se
+   parten a mitad (--hos|t); si no caben, bajan de línea enteros.
+   La 1ª columna (nombres de comandos) sí debe poder partirse. */
+.vp-doc table:has(th:nth-child(3)):not(:has(th:nth-child(4))) td:nth-child(2) code {
+	white-space: nowrap;
+}
+
+/* Tablas de 3 columnas (referencia CLI): dar aire a la columna de
+   descripción para que las filas no se vuelvan torres de 6 líneas. */
+.vp-doc table:has(th:nth-child(3)):not(:has(th:nth-child(4))) {
+	table-layout: fixed;
+}
+
+.vp-doc table:has(th:nth-child(3)):not(:has(th:nth-child(4))) th:nth-child(2) {
+	width: 34%;
+}
+
+.vp-doc table:has(th:nth-child(3)):not(:has(th:nth-child(4))) th:nth-child(3) {
+	width: 46%;
 }
 
 /* Home & Guide Visual Cards */

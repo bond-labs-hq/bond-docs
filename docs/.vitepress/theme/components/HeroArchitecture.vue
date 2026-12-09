@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useData } from "vitepress";
+import { VERSIONS } from "../../versions";
 
 const { lang } = useData();
 const isEn = computed(() => lang.value.startsWith("en"));
@@ -24,14 +25,14 @@ const isEn = computed(() => lang.value.startsWith("en"));
 			<!-- Host layer -->
 			<div class="arch-row-two">
 				<div class="arch-node">
-					<div class="node-title">Bond <span class="node-ver">v1.1</span></div>
+					<div class="node-title">Bond <span class="node-ver">v{{ VERSIONS.bondApp }}</span></div>
 					<div class="node-sub">
 						{{ isEn ? "Desktop app · bond-board & consoles" : "App de escritorio · tablero y consolas" }}
 					</div>
 				</div>
 				<div class="arch-arrow-h" aria-hidden="true">⇄ token 0600</div>
 				<div class="arch-node accent">
-					<div class="node-title">bond-orchestrator <span class="node-ver">v0.5</span></div>
+					<div class="node-title">bond-orchestrator <span class="node-ver">v{{ VERSIONS.orchestrator }}</span></div>
 					<div class="node-sub">
 						{{ isEn ? "Local API · queue · host git push" : "API local · cola · git push desde host" }}
 					</div>
@@ -64,7 +65,7 @@ const isEn = computed(() => lang.value.startsWith("en"));
 						</div>
 					</div>
 					<div class="sub-box">
-						<div class="sub-label">bond CLI · v1.18</div>
+						<div class="sub-label">bond CLI · v{{ VERSIONS.bondCli }}</div>
 						<div class="sub-text">
 							{{ isEn ? "bond init · bond team · hub.toml" : "bond init · bond team · hub.toml" }}
 						</div>

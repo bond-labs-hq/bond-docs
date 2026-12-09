@@ -4,6 +4,7 @@ import { useRoute, useData, withBase } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import QuickInstall from "./components/QuickInstall.vue";
 import HeroArchitecture from "./components/HeroArchitecture.vue";
+import { VERSIONS } from "../versions";
 
 const { Layout } = DefaultTheme;
 const route = useRoute();
@@ -90,9 +91,10 @@ watch(
 <template>
 	<Layout>
 		<template #home-hero-info>
+
 			<div class="hero-eyebrow">
 				<span class="eyebrow-dot" aria-hidden="true" />
-				<span>bond-orchestrator 0.5 · Bond 1.1 · hc 0.1.22 · bond 1.18</span>
+				<span>bond-orchestrator {{ VERSIONS.orchestrator }} · Bond {{ VERSIONS.bondApp }} · hc {{ VERSIONS.hc }} · bond {{ VERSIONS.bondCli }}</span>
 			</div>
 			<h1 class="heading">
 				<div class="hero-logo-box">

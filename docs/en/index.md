@@ -72,7 +72,7 @@ Four focused tools share the job — no lock-in to a single model or vendor.
     <p>The background engine. Manages ticket queues, Docker containers, verification loops, the FIFO delivery channel and host-side git pushes.</p>
   </div>
   <div class="bond-card">
-    <div class="bond-card-kicker">desktop app · v1.1.0</div>
+    <div class="bond-card-kicker">desktop app · v1.2.1</div>
     <h3>Bond</h3>
     <p>Your visual workspace: 5-column Kanban board (<code>bond-board</code>), setup wizard, settings and live terminal console for every run.</p>
   </div>
