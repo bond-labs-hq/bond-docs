@@ -61,6 +61,13 @@ features:
   </div>
 </div>
 
+## What it looks like
+
+![The Bond board with a ticket in each column](/media/kanban.webp)
+
+The [visual tour](/en/recorrido) shows it all with real runs: creating a ticket, a run
+in progress, hub mode and the agents.
+
 ## In use, no staging
 
 Real captures of a Dockerless session: a ticket created over the API, an agent working in an

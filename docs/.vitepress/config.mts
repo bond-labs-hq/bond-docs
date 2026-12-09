@@ -1,10 +1,15 @@
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { defineConfig, type DefaultTheme } from "vitepress";
+
+const media = fileURLToPath(new URL("../public/media/", import.meta.url));
 
 const REPO_DOCS = "https://github.com/bond-labs-hq/bond-docs";
 const REPO_ORCH = "https://github.com/bond-labs-hq/bond-orchestrator";
 
 const navEs: DefaultTheme.NavItem[] = [
 	{ text: "Primeros pasos", link: "/getting-started" },
+	{ text: "Recorrido visual", link: "/recorrido" },
 	{ text: "Orquestador", link: "/orquestador" },
 	{
 		text: "Guías",
@@ -22,6 +27,7 @@ const navEs: DefaultTheme.NavItem[] = [
 
 const navEn: DefaultTheme.NavItem[] = [
 	{ text: "Getting started", link: "/en/getting-started" },
+	{ text: "Visual tour", link: "/en/recorrido" },
 	{ text: "Orchestrator", link: "/en/orquestador" },
 	{
 		text: "Guides",
@@ -42,6 +48,7 @@ const sidebarEs: DefaultTheme.SidebarItem[] = [
 		text: "Empezar",
 		items: [
 			{ text: "Primeros pasos", link: "/getting-started" },
+			{ text: "Recorrido visual", link: "/recorrido" },
 			{ text: "El orquestador", link: "/orquestador" },
 			{ text: "Las piezas", link: "/piezas" },
 		],
@@ -70,6 +77,7 @@ const sidebarEn: DefaultTheme.SidebarItem[] = [
 		text: "Get started",
 		items: [
 			{ text: "Getting started", link: "/en/getting-started" },
+			{ text: "Visual tour", link: "/en/recorrido" },
 			{ text: "The orchestrator", link: "/en/orquestador" },
 			{ text: "The pieces", link: "/en/piezas" },
 		],
@@ -119,6 +127,27 @@ export default defineConfig({
 		["meta", { name: "twitter:card", content: "summary_large_image" }],
 		["meta", { name: "twitter:image", content: "/bond-docs/og.png" }],
 	],
+	markdown: {
+		// Una captura de /media/ con pareja «-dark» sale dos veces: la clara y la oscura, y
+		// custom.css enseña la del tema que haya elegido la persona.
+		config(md) {
+			const image = md.renderer.rules.image!;
+			md.renderer.rules.image = (tokens, idx, options, env, self) => {
+				const token = tokens[idx];
+				const src = token.attrGet("src") ?? "";
+				const m = src.match(/^\/media\/(.+)\.(webp|png|jpg)$/);
+				if (!m || !existsSync(`${media}${m[1]}-dark.${m[2]}`)) return image(tokens, idx, options, env, self);
+				token.attrSet("loading", "lazy");
+				token.attrSet("class", "bond-light");
+				const light = image(tokens, idx, options, env, self);
+				token.attrSet("src", `/media/${m[1]}-dark.${m[2]}`);
+				token.attrSet("class", "bond-dark");
+				const dark = image(tokens, idx, options, env, self);
+				token.attrSet("src", src);
+				return light + dark;
+			};
+		},
+	},
 	themeConfig: {
 		logo: { light: "/logo-light.svg", dark: "/logo-dark.svg", alt: "bond" },
 		siteTitle: false,

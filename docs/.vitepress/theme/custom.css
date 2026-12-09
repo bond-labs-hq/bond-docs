@@ -1,0 +1,61 @@
+/* Capturas y vídeos de Bond: borde fino, esquinas y sombra suave, a todo el ancho del texto. */
+.vp-doc img[src*="/media/"],
+.bond-media video {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--vp-c-divider);
+	border-radius: 10px;
+	box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.bond-media {
+	margin: 20px 0;
+}
+
+.bond-media figcaption,
+.vp-doc .caption {
+	margin-top: 8px;
+	font-size: 14px;
+	color: var(--vp-c-text-2);
+	text-align: center;
+}
+
+
+/* Portada: el vídeo promocional en el hueco de la imagen del hero (el tamaño lo pone
+   style.css, que es el del esquema que había antes). */
+.hero-video {
+	position: relative;
+	width: 100%;
+}
+
+.hero-video video {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border: 1px solid var(--vp-c-divider);
+	border-radius: 12px;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+	cursor: pointer;
+	background: #000;
+}
+
+.hero-video-sound {
+	position: absolute;
+	right: 10px;
+	bottom: 10px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 13px;
+	color: #fff;
+	background: rgba(0, 0, 0, 0.55);
+	backdrop-filter: blur(4px);
+}
+
+.hero-video-sound:hover {
+	background: rgba(0, 0, 0, 0.75);
+}
+
+/* Capturas y vídeos en dos temas: se ve la del modo elegido en la web */
+html:not(.dark) .bond-dark,
+html.dark .bond-light { display: none !important; }

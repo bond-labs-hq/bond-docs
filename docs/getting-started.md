@@ -47,6 +47,8 @@ Si cierras el asistente con `Esc` o quieres repetirlo más tarde, lo tienes en *
 
 ## Tu primer run
 
+![El tablero de Bond](/media/kanban.webp)
+
 1. En **Bond**, el tablero (`bond-board`) muestra cinco columnas: **Ready**, **Running**, **Waiting**, **Finished** y **Error**.
 2. Pulsa **«+ Ticket»** y rellena los tres bloques:
    - **Qué**: escribe la historia a mano, elige una issue de GitHub/Jira o parte de una PR/rama remota abierta.
@@ -59,6 +61,11 @@ Si cierras el asistente con `Esc` o quieres repetirlo más tarde, lo tienes en *
 ::: warning Si el run se queda en Waiting o Blocked
 La propia tarjeta explica el motivo exacto (por ejemplo, una pregunta del agente, un fallo tras agotar reintentos de verificación o una credencial caducada). Con **«Desbloquear…»** puedes enviar un mensaje al agente y relanzarlo.
 :::
+
+<Clip name="alta-ticket" caption="El alta de un ticket desde una issue de GitHub." />
+
+El [recorrido visual](/recorrido) sigue estos pasos con capturas y vídeos, también en un
+hub con un agente por repo.
 
 ## Actualizar
 

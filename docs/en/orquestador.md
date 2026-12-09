@@ -19,9 +19,16 @@ Since bond-orchestrator 0.7 a ticket can run **without Docker**, in a folder on 
 card carries the «Dockerless» chip. Details in [what's new](/en/novedades).
 :::
 
+::: tip See it running
+The [visual tour](/en/recorrido) shows all of this with screenshots and videos of real
+runs: creating a ticket, a run, a hub with one agent per repo, and the agents.
+:::
+
 ## The board (`bond-board`)
 
 Cards flow across five columns mapping internal run states (`RunState`):
+
+![The Bond board with a ticket in each column](/media/kanban.webp)
 
 | Column | Run states (`RunState`) | What's happening |
 | --- | --- | --- |
@@ -41,6 +48,8 @@ Cards flow across five columns mapping internal run states (`RunState`):
 Paste an open PR URL or remote branch (GitHub or Azure Repos). The orchestrator resolves `head` and `base`, works directly on that branch and delivers via fast-forward push linked to the existing PR (fork PRs and closed/merged PRs are rejected).
 :::
 
+<Clip name="alta-ticket" caption="From a GitHub issue to a ticket in Ready." />
+
 ### Hub runs
 
 For a hub (or a list of 2+ repositories), the run mounts the hub at `/workspace/hub` and performs an initial `analyzing` pass:
@@ -48,6 +57,11 @@ For a hub (or a list of 2+ repositories), the run mounts the hub at `/workspace/
 - Checks repo accessibility, base branches and configured agents.
 - If anything is missing, enters **Blocked** (`hub_incomplete`) with a structured diagnosis and an **"Approve fixes"** button for automated remedies.
 - Once healthy, launches `bond team`: one shared vertical branch, one worktree and one agent per repository.
+
+<Clip name="hub-equipo" caption="gru opens the team when you ask: kevin and stuart, one per repo, in panels. Video sped up." />
+
+The [visual tour](/en/recorrido#hub-mode-one-agent-per-repo) follows a hub end to end:
+detection at intake, analysis, the team and the tabs and panels modes.
 
 ### Delivery and card deletion
 
@@ -74,6 +88,8 @@ Inside the container there is no desktop GUI; instead agents use `bond-app`, tal
 
 Under **Settings → Agents**, connect only the agents you use:
 
+![Settings → Agents: pi, claude, codex, copilot and agy](/media/ajustes-agentes.webp)
+
 - **pi**: visual provider/model picker via **"Load from provider"** (orchestrator proxies `/models` without storing keys in the browser) plus optional prompt-suggestion model (`supi`).
 - **Claude Code (`claude`)**: uses `claude setup-token` (one-year inference-only token, avoiding single-use refresh token collisions across parallel runs).
 - **Codex (`codex`)**: ChatGPT account; OAuth callback returns strictly to `127.0.0.1:1455` on your own machine without publishing container ports.
@@ -93,6 +109,8 @@ When enabled on a ticket, the orchestrator exposes a browser relay to the host b
 ## The runner image (`bond-app-runner:p5`)
 
 Contains `hc`, `herdr`, `bond`, selected agents and modular tool groups configured in **Settings → Image** (plus up to 30 extra Debian packages via `--apt-extra`):
+
+![Settings → Image](/media/ajustes-imagen.webp)
 
 | Group | Included tools | Default | Approx. size |
 | --- | --- | --- | --- |

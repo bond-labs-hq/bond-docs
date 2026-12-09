@@ -13,9 +13,16 @@ title: El orquestador
 3. **Sesión en `hc`**: el contenedor se registra como máquina de `hc` (`bond-<run>`) mediante `docker exec`, así que **Bond** muestra las terminales del run en tiempo real sin SSH.
 4. **Entrega limpia desde el host**: cuando pides entregar, el orquestador verifica los comandos configurados, commitea el trabajo, empuja **únicamente** la rama del ticket desde un repo limpio del host y abre la PR con la API del proveedor. El token de GitHub o Azure nunca entra al contenedor.
 
+::: tip Míralo en marcha
+El [recorrido visual](/recorrido) enseña todo esto con capturas y vídeos de runs reales:
+el alta, un run, un hub con un agente por repo y los agentes.
+:::
+
 ## El tablero (`bond-board`)
 
 Las tarjetas avanzan por cinco columnas. Cada columna agrupa uno o varios estados internos del run (`RunState`):
+
+![El tablero de Bond con un ticket en cada columna](/media/kanban.webp)
 
 | Columna | Estados (`RunState`) | Significado en el flujo |
 | --- | --- | --- |
@@ -35,6 +42,8 @@ Las tarjetas avanzan por cinco columnas. Cada columna agrupa uno o varios estado
 También puedes pegar la URL de una PR abierta o una rama remota (GitHub o Azure Repos). El orquestador resuelve la rama origen (`head`) y destino (`base`), trabaja directamente sobre esa rama y entrega haciendo push fast-forward y enlazando la PR existente (no admite PRs de forks ni PRs ya cerradas).
 :::
 
+<Clip name="alta-ticket" caption="De una issue de GitHub a un ticket en Listos." />
+
 ### Runs en hub
 
 Cuando el ticket apunta a un hub (o a una lista de 2 o más repositorios), el run monta el hub en `/workspace/hub` y ejecuta primero una fase de análisis (`analyzing`):
@@ -42,6 +51,11 @@ Cuando el ticket apunta a un hub (o a una lista de 2 o más repositorios), el ru
 - Comprueba que los repos son legibles, las ramas base existen y los agentes declarados están listos.
 - Si algo falta, el run pasa a **Blocked** (`hub_incomplete`) con el diagnóstico detallado y un botón **«Aprobar arreglos»** para aplicar las correcciones automáticas.
 - Con el hub íntegro, arranca `bond team`: una rama vertical compartida, un worktree y un agente por repositorio.
+
+<Clip name="hub-equipo" caption="gru abre el equipo cuando se lo pides: kevin y stuart, uno por repo, en paneles. Vídeo acelerado." />
+
+El [recorrido visual](/recorrido#modo-hub-un-agente-por-repo) sigue un hub de punta a
+punta: detección en el alta, análisis, equipo y modos pestañas y paneles.
 
 ### Entrega y borrado de tarjetas
 
@@ -68,6 +82,8 @@ Dentro del contenedor no existe interfaz gráfica; en su lugar los agentes dispo
 
 En **Ajustes → Agentes** conectas únicamente los que uses:
 
+![Ajustes → Agentes: pi, claude, codex, copilot y agy](/media/ajustes-agentes.webp)
+
 - **pi**: selección visual de proveedores y modelos con **«Cargar del provider»** (el orquestador actúa de proxy sin guardar tu clave en el navegador) y configuración opcional de modelo para sugerencias (`supi`).
 - **Claude Code (`claude`)**: usa `claude setup-token` (token de suscripción de 1 año solo para inferencia, sin rotación destructiva entre runs paralelos).
 - **Codex (`codex`)**: cuenta de ChatGPT (Plus/Pro/personal); la redirección OAuth vuelve únicamente a `127.0.0.1:1455` en tu equipo sin publicar puertos del contenedor.
@@ -87,6 +103,8 @@ Cuando un ticket habilita el navegador, el orquestador mantiene un relay hacia e
 ## La imagen del runner (`bond-app-runner:p5`)
 
 La imagen contiene `hc`, `herdr`, `bond`, los agentes seleccionados y grupos de herramientas configurables desde **Ajustes → Imagen** (más paquetes Debian extra en `--apt-extra`, hasta 30):
+
+![Ajustes → Imagen](/media/ajustes-imagen.webp)
 
 | Grupo | Qué incluye | Por defecto | Tamaño aprox. |
 | --- | --- | --- | --- |

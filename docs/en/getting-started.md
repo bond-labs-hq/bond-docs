@@ -47,6 +47,8 @@ If you dismiss it with `Esc`, you can relaunch it anytime from **Settings → Ad
 
 ## Your first run
 
+![The Bond board](/media/kanban.webp)
+
 1. In **Bond**, the board (`bond-board`) organizes cards across five columns: **Ready**, **Running**, **Waiting**, **Finished** and **Error**.
 2. Click **"+ Ticket"** and complete the three sections:
    - **What**: write the story manually, pick a GitHub/Jira issue or start from an open PR/remote branch.
@@ -59,6 +61,11 @@ If you dismiss it with `Esc`, you can relaunch it anytime from **Settings → Ad
 ::: warning Stuck in Waiting or Blocked?
 The card displays the exact reason (for instance an agent prompt, exhausted verification retries or an expired OAuth session). Use **"Unlock…"** to reply and resume.
 :::
+
+<Clip name="alta-ticket" caption="Creating a ticket from a GitHub issue." />
+
+The [visual tour](/en/recorrido) follows these steps with screenshots and videos, also on
+a hub with one agent per repo.
 
 ## Updating
 

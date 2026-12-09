@@ -61,6 +61,13 @@ features:
   </div>
 </div>
 
+## Así se ve
+
+![El tablero de Bond con un ticket en cada columna](/media/kanban.webp)
+
+El [recorrido visual](/recorrido) lo enseña todo con runs reales: el alta de un ticket,
+un run en marcha, el modo hub y los agentes.
+
 ## En uso, sin montaje
 
 Capturas reales de una sesión Dockerless: un ticket creado por API, un agente trabajando en una
