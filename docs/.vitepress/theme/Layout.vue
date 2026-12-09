@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, watch, nextTick } from "vue";
 import { useRoute, useData, withBase } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import QuickInstall from "./components/QuickInstall.vue";
-import HeroShowcase from "./components/HeroShowcase.vue";
+import HeroArchitecture from "./components/HeroArchitecture.vue";
 
 const { Layout } = DefaultTheme;
 const route = useRoute();
@@ -124,7 +124,7 @@ watch(
 		</template>
 
 		<template #home-hero-image>
-			<HeroShowcase />
+			<HeroArchitecture />
 		</template>
 	</Layout>
 </template>

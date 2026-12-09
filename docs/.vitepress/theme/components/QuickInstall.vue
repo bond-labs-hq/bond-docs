@@ -162,7 +162,7 @@ onBeforeUnmount(() => {
 	border-color: var(--vp-c-brand-1);
 	box-shadow:
 		0 12px 32px -10px rgba(0, 0, 0, 0.45),
-		0 0 0 1px rgba(16, 229, 194, 0.16);
+		0 0 0 1px rgba(56, 189, 248, 0.2);
 }
 
 .quick-install-box:focus-visible {
@@ -171,7 +171,7 @@ onBeforeUnmount(() => {
 }
 
 .quick-install-box.is-copied {
-	border-color: #10e5c2;
+	border-color: #34d399;
 }
 
 .quick-install-content {
@@ -186,7 +186,7 @@ onBeforeUnmount(() => {
 	font-family: var(--vp-font-family-mono);
 	font-size: 13.5px;
 	font-weight: 700;
-	color: #10e5c2;
+	color: #38bdf8;
 	flex-shrink: 0;
 }
 
