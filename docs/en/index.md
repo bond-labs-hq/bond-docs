@@ -61,6 +61,16 @@ features:
   </div>
 </div>
 
+## In use, no staging
+
+Real captures of a Dockerless session: a ticket created over the API, an agent working in an
+`hc` terminal on the host (here, `pi`) and its commit on the ticket branch. No Docker involved.
+(The session itself is in Spanish; the terminal output is verbatim.)
+
+![bond-orchestrator status: the local service running on 127.0.0.1:6969](/capturas/cap-status.png)
+
+![A Dockerless run: the ticket agent inspects the repo, creates HELLO.md and commits on ticket/hello-md](/capturas/cap-run.png)
+
 ## Ecosystem pieces
 
 Four focused tools share the job — no lock-in to a single model or vendor.
@@ -72,7 +82,7 @@ Four focused tools share the job — no lock-in to a single model or vendor.
     <p>The background engine. Manages ticket queues, Docker containers, verification loops, the FIFO delivery channel and host-side git pushes.</p>
   </div>
   <div class="bond-card">
-    <div class="bond-card-kicker">desktop app · v1.2.1</div>
+    <div class="bond-card-kicker">desktop app · v1.3.2</div>
     <h3>Bond</h3>
     <p>Your visual workspace: 5-column Kanban board (<code>bond-board</code>), setup wizard, settings and live terminal console for every run.</p>
   </div>

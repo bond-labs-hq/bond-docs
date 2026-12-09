@@ -4,7 +4,7 @@ title: CLI & configuration reference
 
 # CLI & configuration reference
 
-Complete command reference for **`bond-orchestrator`** (`0.6.2`) and **`bond`** (`1.18.0`), file locations and environment variables.
+Complete command reference for **`bond-orchestrator`** (`0.7.2`) and **`bond`** (`1.18.0`), file locations and environment variables.
 
 ## `bond-orchestrator` CLI
 

@@ -13,6 +13,12 @@ title: The orchestrator
 3. **`hc` registration**: registers the container as an `hc` machine (`bond-<run>`) over `docker exec`, streaming live terminals into **Bond** without SSH.
 4. **Host-side delivery**: when you request delivery, the orchestrator runs verification commands, commits the work, pushes **only** the ticket branch from a clean host clone and opens the PR via the provider API. Your GitHub or Azure token never enters the container.
 
+::: tip Containerless (Dockerless)
+Since bond-orchestrator 0.7 a ticket can run **without Docker**, in a folder on your host
+(or in its own clone under `~/.bond-app/runs/<run>`), with your usual agent and logins. The
+card carries the «Dockerless» chip. Details in [what's new](/en/novedades).
+:::
+
 ## The board (`bond-board`)
 
 Cards flow across five columns mapping internal run states (`RunState`):

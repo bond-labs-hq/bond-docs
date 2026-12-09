@@ -642,3 +642,9 @@
 .VPSidebarItem.is-active > .item > .link > .text {
 	font-weight: 700;
 }
+
+/* Capturas reales de sesiones (portada): margen y esquinas suaves */
+.vp-doc img[src*="capturas"] {
+	margin: 20px 0;
+	border-radius: 12px;
+}

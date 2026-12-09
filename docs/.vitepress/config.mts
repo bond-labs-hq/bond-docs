@@ -115,7 +115,9 @@ export default defineConfig({
 		],
 		["meta", { property: "og:type", content: "website" }],
 		["meta", { property: "og:site_name", content: "bond" }],
+		["meta", { property: "og:image", content: "/bond-docs/og.png" }],
 		["meta", { name: "twitter:card", content: "summary_large_image" }],
+		["meta", { name: "twitter:image", content: "/bond-docs/og.png" }],
 	],
 	themeConfig: {
 		logo: { light: "/logo-light.svg", dark: "/logo-dark.svg", alt: "bond" },

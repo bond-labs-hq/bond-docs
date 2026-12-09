@@ -3,11 +3,11 @@
 // los md de contenido (novedades, referencia) también llevan versión explícita.
 export const VERSIONS = {
 	/** @bond-labs-hq/bond-orchestrator */
-	orchestrator: "0.6.2",
+	orchestrator: "0.7.2",
 	/** bond (CLI) */
 	bondCli: "1.18.0",
 	/** bond-app (app de escritorio) */
-	bondApp: "1.2.1",
+	bondApp: "1.3.2",
 	/** herdr-core (hc) */
 	hc: "0.1.22",
 } as const;

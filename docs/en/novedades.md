@@ -4,6 +4,24 @@ title: What's new
 
 # What's new
 
+## 2026-12-09: containerless tickets (Dockerless)
+
+Tickets no longer require Docker. Two modes, both running locally with your own logins:
+
+- **Ticket in a folder you already have**: from the **«⋯»** menu in the title bar in Bond 1.3.0,
+  pick a folder on the host; the run opens the agent installed there, without a container.
+- **«No container (on this computer)»**: an option in the **New ticket** form in Bond 1.3.1;
+  the run clones the repo into `~/.bond-app/runs/<run>`, checks out the ticket branch and
+  delivers as always (`bond-app pr`: verify, commit, push and PR). The run's git credentials
+  only live in the clone's local config.
+
+The **«Dockerless»** chip labels these tickets on the card and in the session bar (Bond 1.3.2).
+Requires bond-orchestrator **0.7.0+** (both kinds coexist; they are exclusive within a single
+ticket) and, for now, single-repo tickets. Hubs come later.
+
+Also, `bond-orchestrator start` now starts alongside the user service: it reads the service's
+port and data folder and starts as a separate orchestrator when you ask for different ones (0.7.2).
+
 ## 2026-12-09: container memory per ticket
 
 Each ticket can carry its own memory size for the run's container:
@@ -33,9 +51,9 @@ Upgrading from the previous version? See the [migration guide](/en/migracion).
 
 | Piece | Version | Repository |
 | --- | --- | --- |
-| `bond-orchestrator` | `0.6.2` | [bond-labs-hq/bond-orchestrator](https://github.com/bond-labs-hq/bond-orchestrator) |
+| `bond-orchestrator` | `0.7.2` | [bond-labs-hq/bond-orchestrator](https://github.com/bond-labs-hq/bond-orchestrator) |
 | `bond` (CLI) | `1.18.0` | [bond-labs-hq/bond](https://github.com/bond-labs-hq/bond) |
-| **Bond** (`bond-app`) | `1.2.1` | [bond-labs-hq/bond-app](https://github.com/bond-labs-hq/bond-app) |
+| **Bond** (`bond-app`) | `1.3.2` | [bond-labs-hq/bond-app](https://github.com/bond-labs-hq/bond-app) |
 | `hc` (`herdr-core`) | `0.1.22` (pinned in the runner image) | [herdr.dev](https://herdr.dev) |
 
 To stay current: `bond-orchestrator update` upgrades the orchestrator and `bond`, while **Bond** self-updates from its SHA-256 verified GitHub releases.

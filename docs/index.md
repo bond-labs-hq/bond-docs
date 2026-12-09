@@ -61,6 +61,15 @@ features:
   </div>
 </div>
 
+## En uso, sin montaje
+
+Capturas reales de una sesión Dockerless: un ticket creado por API, un agente trabajando en una
+máquina hc del host (aquí, `pi`) y el commit en la rama del ticket. Sin Docker de por medio.
+
+![bond-orchestrator status: el servicio local corre en 127.0.0.1:6969](/capturas/cap-status.png)
+
+![Un run Dockerless: el agente del ticket inspecciona el repo, crea HELLO.md y commitea en ticket/hello-md](/capturas/cap-run.png)
+
 ## Las piezas del ecosistema
 
 No hace falta instalar un monólito ni atarte a un único modelo: cuatro piezas pequeñas se reparten el trabajo.
@@ -72,7 +81,7 @@ No hace falta instalar un monólito ni atarte a un único modelo: cuatro piezas 
     <p>El motor en segundo plano. Gestiona la cola de tickets, los contenedores Docker, la verificación, el canal FIFO de entrega y el push con tu token de GitHub o Azure.</p>
   </div>
   <div class="bond-card">
-    <div class="bond-card-kicker">app de escritorio · v1.2.1</div>
+    <div class="bond-card-kicker">app de escritorio · v1.3.2</div>
     <h3>Bond</h3>
     <p>Tu interfaz gráfica: tablero Kanban de 5 columnas (<code>bond-board</code>), asistente inicial, ajustes y consola en vivo conectada a las terminales de cada run.</p>
   </div>
