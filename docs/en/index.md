@@ -68,7 +68,7 @@ features:
 The [visual tour](/en/recorrido) shows it all with real runs: creating a ticket, a run
 in progress, hub mode and the agents.
 
-## In use, no staging
+## How to get started with Bond
 
 A real run end to end: you create a ticket from an issue in the demo repo
 (`bond-labs-hq/bond-demo-web`), launch it with `pi` and open its console to watch the agent

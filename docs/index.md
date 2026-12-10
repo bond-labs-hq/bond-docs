@@ -68,7 +68,7 @@ features:
 El [recorrido visual](/recorrido) lo enseña todo con runs reales: el alta de un ticket,
 un run en marcha, el modo hub y los agentes.
 
-## En uso, sin montaje
+## Cómo arrancar con Bond
 
 Un run real de principio a fin: creas un ticket desde una issue del repo de demo
 (`bond-labs-hq/bond-demo-web`), lo lanzas con `pi` y abres su consola para ver al agente
