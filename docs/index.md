@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: bond
-  text: Orquesta agentes de código en runs aislados
-  tagline: "Lanza un ticket en el tablero de Bond y bond-orchestrator lo ejecuta en su propio contenedor Docker: un agente por repo, varios runs en paralelo, verificación automática y entrega por PR."
+  text: Entorno de desarrollo agéntico opinionado
+  tagline: "Conecta tus issues de GitHub o Jira con runs agénticos aislados e itera con buenas prácticas de desarrollo multiagente. Bond, un harness basado en pi, trabaja codo con codo con Claude Code, Codex, Copilot y Antigravity (agy)."
   actions:
     - theme: brand
       text: Empieza aquí

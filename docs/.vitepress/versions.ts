@@ -1,4 +1,5 @@
-// Fuente única de versiones mostradas en el sitio (hero, arquitectura, píldora).
+// Fuente única de versiones del sitio. Hoy no se muestra en ninguna página (la píldora del
+// hero se quitó); se mantiene para la futura sección de novedades con las release notes.
 // Actualiza aquí al publicar una versión nueva y ejecuta `npm run build`:
 // los md de contenido (novedades, referencia) también llevan versión explícita.
 export const VERSIONS = {
