@@ -109,7 +109,7 @@ export default defineConfig({
 	lang: "es",
 	title: "bond",
 	description:
-		"bond-orchestrator: lanza tickets en runs aislados, un contenedor Docker por run y un agente por repo. bond, hc y la app de escritorio Bond son las piezas.",
+		"Entorno de desarrollo agéntico opinionado: conecta tus issues de GitHub o Jira con runs agénticos aislados e itera con buenas prácticas de desarrollo multiagente. Bond, un harness basado en pi, trabaja con Claude Code, Codex, Copilot y Antigravity.",
 	head: [
 		["link", { rel: "icon", type: "image/svg+xml", href: "/bond-docs/favicon.svg" }],
 		["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
@@ -205,6 +205,8 @@ export default defineConfig({
 			label: "English",
 			lang: "en-US",
 			link: "/en/",
+			description:
+				"An opinionated agentic dev environment: link your GitHub or Jira issues to isolated agentic runs and iterate with multi-agent development best practices. Bond, a pi-based harness, works with Claude Code, Codex, Copilot and Antigravity.",
 			themeConfig: {
 				nav: navEn,
 				sidebar: sidebarEn,
