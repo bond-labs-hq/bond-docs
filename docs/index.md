@@ -77,10 +77,6 @@ acelerado (×3).
 
 <Clip name="uso-run" caption="Del ticket a la consola: issue de GitHub, «Lanzar run» y pi trabajando (acelerado ×3)." />
 
-![El alta con la issue #2 elegida: el repo y el agente pi se rellenan solos](/media/uso-alta.webp)
-
-![La consola del run: pi ha cambiado src/styles.css y npm test pasa](/media/uso-consola.webp)
-
 ## Las piezas del ecosistema
 
 No hace falta instalar un monólito ni atarte a un único modelo: cuatro piezas pequeñas se reparten el trabajo.

@@ -77,10 +77,6 @@ work inside its container until the tests pass. The stretch where pi works is sp
 
 <Clip name="uso-run" caption="From ticket to console: GitHub issue, “Launch run” and pi at work (sped up ×3)." />
 
-![New ticket with issue #2 picked: the repo and the pi agent fill in on their own](/media/uso-alta.webp)
-
-![The run console: pi changed src/styles.css and npm test passes](/media/uso-consola.webp)
-
 ## Ecosystem pieces
 
 Four focused tools share the job — no lock-in to a single model or vendor.
