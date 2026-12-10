@@ -49,7 +49,7 @@ En un hub, `bond team feat/login` trabaja **en vertical**:
 
 1. Crea la rama `feat/login` en el hub (sin worktree ni agente en el hub) y abre **un worktree y un agente por cada repo** de la sesión (o los listados en `--repos front,back`), todos en la misma rama `feat/login`.
 2. Solo permite **una rama vertical abierta a la vez** para evitar conflictos cruzados.
-3. En **bond-orchestrator**, al elegir un repo con `hub.toml` en «Nuevo ticket», el run monta el hub en `/workspace/hub`, ejecuta una fase previa de análisis (`analyzing`) y, si detecta repos ilegibles o ramas ausentes (`hub_incomplete`), pasa a **Blocked** con diagnóstico y botón **«Aprobar arreglos»** antes de lanzar el equipo.
+3. En **bond-orchestrator**, al elegir un repo con `hub.toml` en «Nuevo ticket», el run monta el hub en `/workspace/hub`, ejecuta una fase previa de análisis (`analyzing`) y, si detecta repos ilegibles o ramas ausentes (`hub_incomplete`), pasa a **En espera** (`blocked`) con diagnóstico y botón **«Aprobar arreglos»**. Con el hub íntegro arranca gru, el agente del hub, que abre el equipo con `bond team` solo si se lo pides.
 
 ## Catálogos propios (`bond catalog`)
 

@@ -26,7 +26,7 @@ bond-orchestrator diagnose --issue
 The card in **Bond** explains the exact cause:
 
 - **Missing GitHub credential**: launching a run is rejected without a stored GitHub token. Open **Settings → GitHub → "Use my gh session"** (or paste a PAT).
-- **Agent missing session or expired token**: `claude`, `codex`, `copilot` and `agy` require login in **Settings → Agents → "Connect"**. If an `agy` or `claude` token expires mid-run, the supervisor moves the card to **Blocked** so you can renew it.
+- **Agent missing session or expired token**: `claude`, `codex`, `copilot` and `agy` require login in **Settings → Agents → "Connect"**. If an `agy` or `claude` token expires mid-run, the supervisor moves the card to **Waiting** (`blocked`) so you can renew it.
 - **Docker in run missing from image**: tickets enable "Docker in run" by default. If your image was built without the `docker` group, tick `docker` under **Settings → Image** and click **"Rebuild"**.
 - **Incomplete hub (`hub_incomplete`)**: hub analysis detected unreadable repos, missing base branches or unconfigured agents. The card shows the diagnosis and **"Approve fixes…"** for automated remedies.
 

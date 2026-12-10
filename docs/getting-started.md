@@ -47,18 +47,25 @@ Si cierras el asistente con `Esc` o quieres repetirlo más tarde, lo tienes en *
 
 ## Tu primer run
 
-1. En **Bond**, el tablero (`bond-board`) muestra cinco columnas: **Ready**, **Running**, **Waiting**, **Finished** y **Error**.
+![El tablero de Bond](/media/kanban.webp)
+
+1. En **Bond**, el tablero (`bond-board`) muestra cinco columnas: **Listos**, **En curso**, **En espera**, **Terminados** y **Con error** (esta última solo aparece cuando tiene tarjetas).
 2. Pulsa **«+ Ticket»** y rellena los tres bloques:
    - **Qué**: escribe la historia a mano, elige una issue de GitHub/Jira o parte de una PR/rama remota abierta.
    - **Dónde**: selecciona el repositorio y la rama base (si el repo tiene `hub.toml`, Bond lo detecta como hub).
    - **Quién**: elige el agente (y modelo si aplica) y, en *Opciones*, si quieres bondificar el repo automáticamente, activar Docker-in-Docker, timeout o tope de presupuesto en USD.
-3. Arrastra la tarjeta a **Running** (o lánzala desde el botón de la tarjeta): el orquestador crea el contenedor, clona el repo, inyecta tus credenciales por `stdin` y arranca al agente.
+3. El ticket nuevo aparece en **Listos**. Pulsa **«Lanzar…»** en la tarjeta, revisa el resumen (coste máximo, timeout, agente y rama) y confirma con **«Lanzar run»**: el orquestador crea el contenedor, clona el repo, inyecta tus credenciales por `stdin` y arranca al agente.
 4. Pulsa la tarjeta para abrir la consola en vivo de ese run. Puedes ver a `gru` trabajar, abrir los paneles de sus delegados (`t2`, `t3`…) o escribirle directamente.
-5. Cuando el agente termine, el run pasa a **Finished**. Pide la entrega con **«Entregar…»** (o deja que el agente ejecute `bond-app pr` dentro del run): el orquestador ejecuta los comandos de verificación, commitea, empuja la rama `feat/<ticket>` desde el host y abre la PR.
+5. Para entregar, pídeselo al agente: ejecuta `bond-app pr` dentro del run y el orquestador pasa los comandos de verificación, commitea, empuja la rama `feat/<ticket>` y abre la PR. Cuando des el trabajo por cerrado, **«Terminado…»** en el menú «⋯» de la tarjeta la pasa a **Terminados** (el contenedor sigue vivo para consultar las terminales).
 
-::: warning Si el run se queda en Waiting o Blocked
+::: warning Si el run se queda en espera
 La propia tarjeta explica el motivo exacto (por ejemplo, una pregunta del agente, un fallo tras agotar reintentos de verificación o una credencial caducada). Con **«Desbloquear…»** puedes enviar un mensaje al agente y relanzarlo.
 :::
+
+<Clip name="alta-ticket" caption="El alta de un ticket desde una issue de GitHub." />
+
+El [recorrido visual](/recorrido) sigue estos pasos con capturas y vídeos, también en un
+hub con un agente por repo.
 
 ## Actualizar
 

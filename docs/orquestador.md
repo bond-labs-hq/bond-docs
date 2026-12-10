@@ -11,19 +11,26 @@ title: El orquestador
 1. **Aislamiento por contenedor**: cada run crea un contenedor Docker nuevo desde `bond-app-runner:p5` bajo el usuario `runner`, sin volúmenes compartidos del host y sin puertos publicados.
 2. **Clonado e inicialización**: clona el repo del ticket (o monta el hub completo en `/workspace/hub`). Si el ticket lleva activado *bondificar* y el repo no tiene `.bond/bond.toml`, ejecuta `bond init --yes` automáticamente.
 3. **Sesión en `hc`**: el contenedor se registra como máquina de `hc` (`bond-<run>`) mediante `docker exec`, así que **Bond** muestra las terminales del run en tiempo real sin SSH.
-4. **Entrega limpia desde el host**: cuando pides entregar, el orquestador verifica los comandos configurados, commitea el trabajo, empuja **únicamente** la rama del ticket desde un repo limpio del host y abre la PR con la API del proveedor. El token de GitHub o Azure nunca entra al contenedor.
+4. **Entrega limpia**: con `bond-app pr`, el orquestador verifica los comandos configurados, commitea el trabajo, empuja **únicamente** la rama del ticket desde un repo limpio (sin hooks ni configuración del agente) y abre la PR con la API del proveedor desde el host.
+
+::: tip Míralo en marcha
+El [recorrido visual](/recorrido) enseña todo esto con capturas y vídeos de runs reales:
+el alta, un run, un hub con un agente por repo y los agentes.
+:::
 
 ## El tablero (`bond-board`)
 
-Las tarjetas avanzan por cinco columnas. Cada columna agrupa uno o varios estados internos del run (`RunState`):
+Las tarjetas avanzan por cinco columnas. Un ticket nuevo entra en **Listos** y se lanza con **«Lanzar…»** → **«Lanzar run»**; nunca arranca solo. Cada columna agrupa uno o varios estados internos del run (`RunState`):
+
+![El tablero de Bond con un ticket en cada columna](/media/kanban.webp)
 
 | Columna | Estados (`RunState`) | Significado en el flujo |
 | --- | --- | --- |
-| **Ready** | `ready`, `queued`, `analyzing` | Ticket creado, en cola de arranque o analizando la sesión de un hub. |
-| **Running** | `running`, `verifying` | El agente (o equipo) está trabajando, o se están ejecutando los comandos de verificación. |
-| **Waiting** | `waiting`, `blocked` | El agente espera respuesta (`waiting`) o requiere intervención (`blocked`: hub incompleto, credencial caducada, fallos de verificación). |
-| **Finished** | `finished`, `pr_ready` | Trabajo completado con éxito. Puedes revisar la consola, lanzar la entrega o borrar la tarjeta. |
-| **Error** | `failed` | Fallo irrecuperable: contenedor caído, timeout, presupuesto agotado o error en push/PR. |
+| **Listos** | `ready`, `queued`, `analyzing` | Ticket creado, en cola de arranque o analizando la sesión de un hub. |
+| **En curso** | `running`, `verifying` | El agente (o equipo) está trabajando, o se están ejecutando los comandos de verificación. |
+| **En espera** | `waiting`, `blocked` | El agente espera respuesta (`waiting`) o requiere intervención (`blocked`: hub incompleto, credencial caducada, fallos de verificación). |
+| **Terminados** | `finished`, `pr_ready` | Trabajo dado por terminado (con **«Terminado…»** en el menú «⋯») o PR abierta. Puedes revisar la consola o borrar la tarjeta. |
+| **Con error** | `failed` | Fallo irrecuperable: contenedor caído, timeout, presupuesto agotado o error en push/PR. La columna solo aparece cuando tiene tarjetas. |
 
 ### Alta de ticket: Qué · Dónde · Quién
 
@@ -35,21 +42,29 @@ Las tarjetas avanzan por cinco columnas. Cada columna agrupa uno o varios estado
 También puedes pegar la URL de una PR abierta o una rama remota (GitHub o Azure Repos). El orquestador resuelve la rama origen (`head`) y destino (`base`), trabaja directamente sobre esa rama y entrega haciendo push fast-forward y enlazando la PR existente (no admite PRs de forks ni PRs ya cerradas).
 :::
 
+<Clip name="alta-ticket" caption="De una issue de GitHub a un ticket en Listos." />
+
 ### Runs en hub
 
 Cuando el ticket apunta a un hub (o a una lista de 2 o más repositorios), el run monta el hub en `/workspace/hub` y ejecuta primero una fase de análisis (`analyzing`):
 
 - Comprueba que los repos son legibles, las ramas base existen y los agentes declarados están listos.
-- Si algo falta, el run pasa a **Blocked** (`hub_incomplete`) con el diagnóstico detallado y un botón **«Aprobar arreglos»** para aplicar las correcciones automáticas.
-- Con el hub íntegro, arranca `bond team`: una rama vertical compartida, un worktree y un agente por repositorio.
+- Si algo falta, el run pasa a **En espera** (`blocked`, `hub_incomplete`) con el diagnóstico detallado y un botón **«Aprobar arreglos»** para aplicar las correcciones automáticas.
+- Con el hub íntegro, arranca una sola sesión: **gru**, el agente del hub, con la historia y la lista de repos. Abrir un agente por repo gasta tokens, así que gru lanza `bond team` (una rama vertical compartida, un worktree y un agente por repositorio) solo si se lo pides. Con el motor de equipo `herdr` en *Opciones* el equipo se abre directamente.
+
+<Clip name="hub-equipo" caption="gru abre el equipo cuando se lo pides: kevin y stuart, uno por repo, en paneles. Vídeo acelerado." />
+
+El [recorrido visual](/recorrido#modo-hub-un-agente-por-repo) sigue un hub de punta a
+punta: detección en el alta, análisis, equipo y modos pestañas y paneles.
 
 ### Entrega y borrado de tarjetas
 
-- **Entregar…** (o `bond-app pr` desde la terminal del run):
-  1. Ejecuta los comandos de verificación (`verify_commands`) como `runner`. Si alguno falla por debajo del límite consecutivo (3 por defecto), el run vuelve a **Running** con la salida del fallo para que el agente se corrija; al alcanzar el límite pasa a **Waiting** (`verification_failed`).
+- **Entrega** (`bond-app pr` desde la terminal del run; pídeselo al agente):
+  1. Ejecuta los comandos de verificación (`verify_commands`) como `runner`. Si alguno falla por debajo del límite consecutivo (3 por defecto), el run vuelve a **En curso** con la salida del fallo para que el agente se corrija; al alcanzar el límite pasa a **En espera** (`verification_failed`).
   2. Commitea los cambios pendientes en `feat/<ticket>`.
-  3. Empuja la rama desde el host (token solo en el host) y abre la PR en GitHub o Azure Repos.
-- **Borrar…**: detiene y destruye contenedor, red, máquina `hc` y worktrees. En estado **Finished**, comprueba si la rama remota ya fue mergeada en la base y avisa antes de borrarla si todavía tiene trabajo sin integrar.
+  3. Empuja la rama desde un repo limpio (sin hooks ni configuración del agente, sin force) y abre la PR en GitHub o Azure Repos desde el host.
+- **Terminado…** (menú «⋯»): pasa la tarjeta a **Terminados**; el contenedor y la sesión siguen vivos para consultar terminales o abrir shells.
+- **Borrar…**: detiene y destruye contenedor, red, máquina `hc` y worktrees. En **Terminados**, comprueba si la rama remota ya fue mergeada en la base y avisa antes de borrarla si todavía tiene trabajo sin integrar.
 
 ## Comandos dentro del run (`bond-app`)
 
@@ -61,18 +76,20 @@ Dentro del contenedor no existe interfaz gráfica; en su lugar los agentes dispo
 | `bond-app ask "<pregunta>"` | Envía una pregunta de un agente delegado al orquestador del run (`gru`). |
 | `bond-app answer <n> "<texto>"` | Respuesta de `gru` a la pregunta `#n` de un miembro del equipo. |
 | `bond-app loop next --progress yes\|no "<resumen>"` | Cierra una ronda de revisión en modo bucle. |
-| `bond-app loop needs-human "<motivo>"` | Pausa el bucle y pasa el run a **Waiting** pidiendo intervención humana (p. ej. login/SSO o decisión). |
+| `bond-app loop needs-human "<motivo>"` | Pausa el bucle y pasa el run a **En espera** pidiendo intervención humana (p. ej. login/SSO o decisión). |
 | `bond-app loop finish --result pass\|fail --report <ruta>` | Finaliza el bucle con resultado de aceptación o fallo. |
 
 ## Agentes, credenciales y navegador
 
 En **Ajustes → Agentes** conectas únicamente los que uses:
 
+![Ajustes → Agentes: pi, claude, codex, copilot y agy](/media/ajustes-agentes.webp)
+
 - **pi**: selección visual de proveedores y modelos con **«Cargar del provider»** (el orquestador actúa de proxy sin guardar tu clave en el navegador) y configuración opcional de modelo para sugerencias (`supi`).
 - **Claude Code (`claude`)**: usa `claude setup-token` (token de suscripción de 1 año solo para inferencia, sin rotación destructiva entre runs paralelos).
 - **Codex (`codex`)**: cuenta de ChatGPT (Plus/Pro/personal); la redirección OAuth vuelve únicamente a `127.0.0.1:1455` en tu equipo sin publicar puertos del contenedor.
 - **Copilot (`copilot`)**: login mediante device code (`github.com/login/device`).
-- **Antigravity (`agy`)**: Google OAuth (flujo OOB); si el token caduca durante un run, el supervisor lo detecta y pausa el run en **Blocked** avisándote para renovarlo. Al acabar un run con éxito, sincroniza rotaciones de refresh token.
+- **Antigravity (`agy`)**: Google OAuth (flujo OOB); si el token caduca durante un run, el supervisor lo detecta y pausa el run en **En espera** (`blocked`) avisándote para renovarlo. Al acabar un run con éxito, sincroniza rotaciones de refresh token.
 
 ### Integraciones: GitHub, Azure Repos y Jira
 
@@ -87,6 +104,8 @@ Cuando un ticket habilita el navegador, el orquestador mantiene un relay hacia e
 ## La imagen del runner (`bond-app-runner:p5`)
 
 La imagen contiene `hc`, `herdr`, `bond`, los agentes seleccionados y grupos de herramientas configurables desde **Ajustes → Imagen** (más paquetes Debian extra en `--apt-extra`, hasta 30):
+
+![Ajustes → Imagen](/media/ajustes-imagen.webp)
 
 | Grupo | Qué incluye | Por defecto | Tamaño aprox. |
 | --- | --- | --- | --- |
@@ -121,6 +140,6 @@ Puedes gestionarlo en cualquier momento con `bond-orchestrator service status|st
 - **Solo loopback**: el servidor HTTP rechaza arrancar en interfaces no loopback (`127.0.0.1`, `localhost` o `::1`).
 - **Token local `0600`**: generado con 256 bits aleatorios en `~/.bond-app/token`.
 - **Cero secretos en imagen o entorno Docker**: las credenciales se inyectan exclusivamente por `stdin` tras crear el contenedor (`~/.config/bond-app/agent-env.d/*.env` con permisos `0600`), nunca por `docker -e` ni argumentos de línea de comandos.
-- **Push sin token en el contenedor**: el agente no tiene el token de GitHub para empujar; el orquestador valida la rama y ejecuta el push desde el host.
+- **Git dentro del run**: git tiene tu credencial de GitHub (o Azure) en `~/.config/bond-app/git-credentials.d/<host>` (`0600`) detrás de un credential helper, y los agentes empujan como lo harías tú. La credencial llega por `stdin`, nunca por la imagen ni el entorno. La entrega de `bond-app pr` mantiene sus comprobaciones: solo la rama del ticket, fast-forward y sin cambios en `.github/workflows`.
 - **Modelo monousuario**: pensado para el equipo personal de quien desarrolla; en un host compartido multiusuario habría que aislar el loopback y el almacenamiento de tokens.
 - **Docker en el run**: los contenedores que piden devcontainer (`docker` activado) usan `--privileged` con su propio volumen anónimo `/var/lib/docker` (nunca se monta el socket Docker del host).

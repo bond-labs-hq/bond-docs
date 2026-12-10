@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: bond
-  text: Orquesta agentes de código en runs aislados
-  tagline: "Lanza un ticket en el tablero de Bond y bond-orchestrator lo ejecuta en su propio contenedor Docker: un agente por repo, varios runs en paralelo, verificación automática y entrega por PR."
+  text: Entorno de desarrollo agéntico opinionado
+  tagline: "Conecta tus issues de GitHub o Jira con runs agénticos aislados e itera con buenas prácticas de desarrollo multiagente. Bond, un harness basado en pi, trabaja codo con codo con Claude Code, Codex, Copilot y Antigravity (agy)."
   actions:
     - theme: brand
       text: Empieza aquí
@@ -16,12 +16,12 @@ hero:
 features:
   - icon: '<span class="feature-badge">ticket → run</span>'
     title: Del ticket al run
-    details: "Crea un ticket a mano, desde GitHub, Jira o una PR abierta. Arrástralo a Running en Bond y nace un run aislado con su propio hc y bond."
+    details: "Crea un ticket a mano, desde GitHub, Jira o una PR abierta. Lánzalo desde su tarjeta en Bond y nace un run aislado con su propio hc y bond."
     link: /orquestador
     linkText: Cómo funciona el orquestador
   - icon: '<span class="feature-badge">1 contenedor / run</span>'
     title: Aislamiento y seguridad
-    details: "Imagen runner dedicada, credenciales por stdin, sin volúmenes compartidos del host ni puertos publicados. El push de entrega lo hace el orquestador con tu token."
+    details: "Imagen runner dedicada, credenciales por stdin, sin volúmenes compartidos del host ni puertos publicados. Tu credencial de GitHub entra por stdin y la entrega (push y PR) la hace el orquestador."
     link: /orquestador#seguridad
     linkText: Modelo de seguridad
   - icon: '<span class="feature-badge">multi-repo · hub</span>'
@@ -35,6 +35,10 @@ features:
     link: /puesto-y-equipos
     linkText: Puesto de trabajo y equipos
 ---
+
+<script setup>
+import { VERSIONS } from "./.vitepress/versions";
+</script>
 
 ## Cómo funciona de punta a punta
 
@@ -57,41 +61,48 @@ features:
   <div class="bond-step">
     <div class="bond-step-num">4</div>
     <strong>Verificación y PR</strong>
-    <span><code>bond-app pr</code> o «Entregar…» ejecuta los comandos de verificación, commitea y abre la PR desde el host.</span>
+    <span>Pídele al agente <code>bond-app pr</code>: verifica, commitea, empuja la rama y abre la PR.</span>
   </div>
 </div>
 
-## En uso, sin montaje
+## Así se ve
 
-Capturas reales de una sesión Dockerless: un ticket creado por API, un agente trabajando en una
-máquina hc del host (aquí, `pi`) y el commit en la rama del ticket. Sin Docker de por medio.
+![El tablero de Bond con un ticket en cada columna](/media/kanban.webp)
 
-![bond-orchestrator status: el servicio local corre en 127.0.0.1:6969](/capturas/cap-status.png)
+El [recorrido visual](/recorrido) lo enseña todo con runs reales: el alta de un ticket,
+un run en marcha, el modo hub y los agentes.
 
-![Un run Dockerless: el agente del ticket inspecciona el repo, crea HELLO.md y commitea en ticket/hello-md](/capturas/cap-run.png)
+## Cómo arrancar con Bond
+
+Un run real de principio a fin: creas un ticket desde una issue del repo de demo
+(`bond-labs-hq/bond-demo-web`), lo lanzas con `pi` y abres su consola para ver al agente
+trabajar en su contenedor hasta dejar los tests en verde. El tramo en que pi trabaja va
+acelerado (×3).
+
+<Clip name="uso-run" caption="Del ticket a la consola: issue de GitHub, «Lanzar run» y pi trabajando (acelerado ×3)." />
 
 ## Las piezas del ecosistema
 
-No hace falta instalar un monólito ni atarte a un único modelo: cuatro piezas pequeñas se reparten el trabajo.
+Decidimos construir bond pensando en buenas prácticas y en no tener que instalar muchas cosas en la máquina de quien desarrolla. bond te monta Docker, devcontainers y Linux (lo mejor para programar) y se encarga de que todo el desarrollo ocurra en un sandbox: así los agentes trabajan en un entorno protegido y aislado. Cuatro piezas pequeñas se reparten el trabajo:
 
 <div class="bond-card-grid">
   <div class="bond-card">
-    <div class="bond-card-kicker">servicio local · 127.0.0.1:6969</div>
+    <div class="bond-card-kicker">servicio local · v{{ VERSIONS.orchestrator }}</div>
     <h3>bond-orchestrator</h3>
-    <p>El motor en segundo plano. Gestiona la cola de tickets, los contenedores Docker, la verificación, el canal FIFO de entrega y el push con tu token de GitHub o Azure.</p>
+    <p>El motor en segundo plano, en <code>127.0.0.1:6969</code>. Gestiona la cola de tickets, los contenedores Docker, la verificación, el canal FIFO de entrega y las PR en GitHub o Azure.</p>
   </div>
   <div class="bond-card">
-    <div class="bond-card-kicker">app de escritorio · v1.3.2</div>
-    <h3>Bond</h3>
+    <div class="bond-card-kicker">app de escritorio · v{{ VERSIONS.bondApp }}</div>
+    <h3>bond-app</h3>
     <p>Tu interfaz gráfica: tablero Kanban de 5 columnas (<code>bond-board</code>), asistente inicial, ajustes y consola en vivo conectada a las terminales de cada run.</p>
   </div>
   <div class="bond-card">
-    <div class="bond-card-kicker">multiplexor · v0.1.22</div>
-    <h3>hc (herdr-core)</h3>
-    <p>El núcleo de terminales que registra cada contenedor como máquina propia (<code>bond-&lt;run&gt;</code>) sin SSH ni puertos abiertos.</p>
+    <div class="bond-card-kicker">terminales · v{{ VERSIONS.hc }}</div>
+    <h3>hc</h3>
+    <p>herdr-core: el núcleo de terminales que registra cada contenedor como máquina propia (<code>bond-&lt;run&gt;</code>) sin SSH ni puertos abiertos.</p>
   </div>
   <div class="bond-card">
-    <div class="bond-card-kicker">CLI &amp; harness · v1.18.0</div>
+    <div class="bond-card-kicker">CLI &amp; harness · v{{ VERSIONS.bondCli }}</div>
     <h3>bond</h3>
     <p>Configura agentes por repo (<code>.bond/bond.toml</code>), coordina equipos en worktrees (<code>bond team</code>), hubs, catálogos y memoria de decisiones.</p>
   </div>

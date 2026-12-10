@@ -30,7 +30,7 @@ title: Las piezas
 - **Layout y mods integrados**: trae de serie el layout `bond` (su único layout), los temas `bond-light` y `bond-dark`, y los siete mods `bond-*` (`bond-board`, `bond-settings`, `bond-agents`, `bond-pane`, `bond-tabs`, `bond-titlebar` y `bond-status`).
 - **Comunicación local**: los mods consultan la API local en `http://127.0.0.1:6969/api/v1` autenticándose con `~/.bond-app/token`.
 - **Espacio por run**: pulsar la tarjeta de un run vivo abre en Bond el espacio de su máquina `hc`, con el orquestador como primera pestaña y un botón por run para alternar entre modo **PESTAÑAS** (una pestaña por agente) o **PANELES** (rejilla 2×2).
-- **Ocultar sin matar**: cerrar la pestaña (`×`) o pulsar **«Ocultar»** en un agente lo aparca (`terminal.park`) sin detener el proceso; vuelve al pulsar **«Sincronizar Terminal»**. Si el orquestador del run termina de forma anómala, el run pasa a **Waiting** y se relanza en una terminal nueva.
+- **Ocultar sin matar**: cerrar la pestaña (`×`) o pulsar **«Ocultar»** en un agente lo aparca (`terminal.park`) sin detener el proceso; vuelve al pulsar **«Sincronizar Terminal»**. Si el orquestador del run termina de forma anómala, el run pasa a **En espera** y se relanza en una terminal nueva.
 - **Actualización propia**: se descarga desde sus releases (`latest.json` con verificación SHA-256 por plataforma) y se actualiza de forma autónoma. Requisito mínimo del orquestador: Bond ≥ **1.0.0**.
 
 ## hc — `herdr-core`

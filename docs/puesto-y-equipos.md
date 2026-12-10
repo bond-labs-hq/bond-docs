@@ -79,7 +79,7 @@ En un run de **Bond** puedes activar rondas automáticas de revisión (*loop mod
 2. **Avanzar rondas de revisión**:
    - `bond-app loop next --progress yes|no "<resumen>"` registra una iteración de revisión de `gru`.
 3. **Pedir intervención humana**:
-   - `bond-app loop needs-human "<motivo>"` pausa el bucle y mueve el run a **Waiting** (útil cuando hace falta un login/SSO en el navegador compartido o resolver una duda de negocio).
+   - `bond-app loop needs-human "<motivo>"` pausa el bucle y mueve el run a **En espera** (útil cuando hace falta un login/SSO en el navegador compartido o resolver una duda de negocio).
 4. **Cerrar el bucle**:
    - `bond-app loop finish --result pass|fail --report <ruta>`: si termina en `pass`, queda listo para entrega; si termina en `fail`, pasa a espera con el informe enlazado.
 
