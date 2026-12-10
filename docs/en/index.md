@@ -36,6 +36,10 @@ features:
     linkText: Workstation and teams
 ---
 
+<script setup>
+import { VERSIONS } from "../.vitepress/versions";
+</script>
+
 ## How it works end to end
 
 <div class="bond-pipeline">
@@ -83,22 +87,22 @@ We decided to build bond around good practices and around not having to install 
 
 <div class="bond-card-grid">
   <div class="bond-card">
-    <div class="bond-card-kicker">local service · 127.0.0.1:6969</div>
+    <div class="bond-card-kicker">local service · v{{ VERSIONS.orchestrator }}</div>
     <h3>bond-orchestrator</h3>
-    <p>The background engine. Manages ticket queues, Docker containers, verification loops, the FIFO delivery channel and host-side git pushes.</p>
+    <p>The background engine, on <code>127.0.0.1:6969</code>. Manages ticket queues, Docker containers, verification loops, the FIFO delivery channel and PRs on GitHub or Azure.</p>
   </div>
   <div class="bond-card">
-    <div class="bond-card-kicker">desktop app · v1.3.2</div>
-    <h3>Bond</h3>
+    <div class="bond-card-kicker">desktop app · v{{ VERSIONS.bondApp }}</div>
+    <h3>bond-app</h3>
     <p>Your visual workspace: 5-column Kanban board (<code>bond-board</code>), setup wizard, settings and live terminal console for every run.</p>
   </div>
   <div class="bond-card">
-    <div class="bond-card-kicker">multiplexer · v0.1.22</div>
-    <h3>hc (herdr-core)</h3>
-    <p>The terminal multiplexer registering each container as an ephemeral machine (<code>bond-&lt;run&gt;</code>) without SSH or open ports.</p>
+    <div class="bond-card-kicker">terminals · v{{ VERSIONS.hc }}</div>
+    <h3>hc</h3>
+    <p>herdr-core: the terminal multiplexer registering each container as an ephemeral machine (<code>bond-&lt;run&gt;</code>) without SSH or open ports.</p>
   </div>
   <div class="bond-card">
-    <div class="bond-card-kicker">CLI &amp; harness · v1.18.0</div>
+    <div class="bond-card-kicker">CLI &amp; harness · v{{ VERSIONS.bondCli }}</div>
     <h3>bond</h3>
     <p>Configures agents per repo (<code>.bond/bond.toml</code>), coordinates worktree teams (<code>bond team</code>), hubs, catalogs and decision memory.</p>
   </div>

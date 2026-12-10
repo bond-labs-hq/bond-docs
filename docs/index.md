@@ -36,6 +36,10 @@ features:
     linkText: Puesto de trabajo y equipos
 ---
 
+<script setup>
+import { VERSIONS } from "./.vitepress/versions";
+</script>
+
 ## Cómo funciona de punta a punta
 
 <div class="bond-pipeline">
@@ -83,22 +87,22 @@ Decidimos construir bond pensando en buenas prácticas y en no tener que instala
 
 <div class="bond-card-grid">
   <div class="bond-card">
-    <div class="bond-card-kicker">servicio local · 127.0.0.1:6969</div>
+    <div class="bond-card-kicker">servicio local · v{{ VERSIONS.orchestrator }}</div>
     <h3>bond-orchestrator</h3>
-    <p>El motor en segundo plano. Gestiona la cola de tickets, los contenedores Docker, la verificación, el canal FIFO de entrega y el push con tu token de GitHub o Azure.</p>
+    <p>El motor en segundo plano, en <code>127.0.0.1:6969</code>. Gestiona la cola de tickets, los contenedores Docker, la verificación, el canal FIFO de entrega y las PR en GitHub o Azure.</p>
   </div>
   <div class="bond-card">
-    <div class="bond-card-kicker">app de escritorio · v1.3.2</div>
-    <h3>Bond</h3>
+    <div class="bond-card-kicker">app de escritorio · v{{ VERSIONS.bondApp }}</div>
+    <h3>bond-app</h3>
     <p>Tu interfaz gráfica: tablero Kanban de 5 columnas (<code>bond-board</code>), asistente inicial, ajustes y consola en vivo conectada a las terminales de cada run.</p>
   </div>
   <div class="bond-card">
-    <div class="bond-card-kicker">multiplexor · v0.1.22</div>
-    <h3>hc (herdr-core)</h3>
-    <p>El núcleo de terminales que registra cada contenedor como máquina propia (<code>bond-&lt;run&gt;</code>) sin SSH ni puertos abiertos.</p>
+    <div class="bond-card-kicker">terminales · v{{ VERSIONS.hc }}</div>
+    <h3>hc</h3>
+    <p>herdr-core: el núcleo de terminales que registra cada contenedor como máquina propia (<code>bond-&lt;run&gt;</code>) sin SSH ni puertos abiertos.</p>
   </div>
   <div class="bond-card">
-    <div class="bond-card-kicker">CLI &amp; harness · v1.18.0</div>
+    <div class="bond-card-kicker">CLI &amp; harness · v{{ VERSIONS.bondCli }}</div>
     <h3>bond</h3>
     <p>Configura agentes por repo (<code>.bond/bond.toml</code>), coordina equipos en worktrees (<code>bond team</code>), hubs, catálogos y memoria de decisiones.</p>
   </div>
