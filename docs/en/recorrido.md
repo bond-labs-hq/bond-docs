@@ -6,7 +6,7 @@ title: Visual tour
 
 How you use bond-orchestrator from Bond, end to end: the board, creating a ticket, a
 live run, a hub with one agent per repo, and the agents you can connect. Everything on
-this page was recorded with **Bond 1.3.2** and **bond-orchestrator 0.7.2** on three
+this page was recorded with **bond-app 1.3.2** and **bond-orchestrator 0.7.2** on three
 public demo repos —
 [bond-demo-web](https://github.com/bond-labs-hq/bond-demo-web),
 [bond-demo-api](https://github.com/bond-labs-hq/bond-demo-api) and the hub that groups

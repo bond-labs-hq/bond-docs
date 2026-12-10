@@ -9,6 +9,6 @@ export const VERSIONS = {
 	bondCli: "1.18.0",
 	/** bond-app (app de escritorio) */
 	bondApp: "1.3.3",
-	/** herdr-core (hc) */
-	hc: "0.1.23",
+	/** herdr-core (hc): la que fijan bond-app (CORE_VERSION) y la imagen del runner (HC_VERSION) */
+	hc: "0.1.22",
 } as const;

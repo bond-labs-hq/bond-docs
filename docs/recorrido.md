@@ -6,7 +6,7 @@ title: Recorrido visual
 
 Así se usa bond-orchestrator desde Bond, de punta a punta: el tablero, el alta de un
 ticket, un run en marcha, un hub con un agente por repo y los agentes que puedes
-conectar. Todo lo de esta página está grabado con **Bond 1.3.2** y
+conectar. Todo lo de esta página está grabado con **bond-app 1.3.2** y
 **bond-orchestrator 0.7.2** sobre tres repos de demo públicos —
 [bond-demo-web](https://github.com/bond-labs-hq/bond-demo-web),
 [bond-demo-api](https://github.com/bond-labs-hq/bond-demo-api) y el hub que los junta,
