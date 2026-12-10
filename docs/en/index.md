@@ -79,7 +79,7 @@ work inside its container until the tests pass. The stretch where pi works is sp
 
 ## Ecosystem pieces
 
-Four focused tools share the job — no lock-in to a single model or vendor.
+We decided to build bond around good practices and around not having to install lots of things on the developer's machine. bond sets up Docker, devcontainers and Linux (the best place to code) and makes sure all development happens inside a sandbox, so agents run in a protected, isolated environment. Four small pieces share the work:
 
 <div class="bond-card-grid">
   <div class="bond-card">

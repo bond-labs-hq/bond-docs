@@ -79,7 +79,7 @@ acelerado (×3).
 
 ## Las piezas del ecosistema
 
-No hace falta instalar un monólito ni atarte a un único modelo: cuatro piezas pequeñas se reparten el trabajo.
+Decidimos construir bond pensando en buenas prácticas y en no tener que instalar muchas cosas en la máquina de quien desarrolla. bond te monta Docker, devcontainers y Linux (lo mejor para programar) y se encarga de que todo el desarrollo ocurra en un sandbox: así los agentes trabajan en un entorno protegido y aislado. Cuatro piezas pequeñas se reparten el trabajo:
 
 <div class="bond-card-grid">
   <div class="bond-card">
