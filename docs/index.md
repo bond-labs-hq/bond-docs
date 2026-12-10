@@ -70,12 +70,16 @@ un run en marcha, el modo hub y los agentes.
 
 ## En uso, sin montaje
 
-Capturas reales de una sesión Dockerless: un ticket creado por API, un agente trabajando en una
-máquina hc del host (aquí, `pi`) y el commit en la rama del ticket. Sin Docker de por medio.
+Un run real de principio a fin: creas un ticket desde una issue del repo de demo
+(`bond-labs-hq/bond-demo-web`), lo lanzas con `pi` y abres su consola para ver al agente
+trabajar en su contenedor hasta dejar los tests en verde. El tramo en que pi trabaja va
+acelerado (×3).
 
-![bond-orchestrator status: el servicio local corre en 127.0.0.1:6969](/capturas/cap-status.png)
+<Clip name="uso-run" caption="Del ticket a la consola: issue de GitHub, «Lanzar run» y pi trabajando (acelerado ×3)." />
 
-![Un run Dockerless: el agente del ticket inspecciona el repo, crea HELLO.md y commitea en ticket/hello-md](/capturas/cap-run.png)
+![El alta con la issue #2 elegida: el repo y el agente pi se rellenan solos](/media/uso-alta.webp)
+
+![La consola del run: pi ha cambiado src/styles.css y npm test pasa](/media/uso-consola.webp)
 
 ## Las piezas del ecosistema
 

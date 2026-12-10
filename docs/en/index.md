@@ -70,13 +70,16 @@ in progress, hub mode and the agents.
 
 ## In use, no staging
 
-Real captures of a Dockerless session: a ticket created over the API, an agent working in an
-`hc` terminal on the host (here, `pi`) and its commit on the ticket branch. No Docker involved.
-(The session itself is in Spanish; the terminal output is verbatim.)
+A real run end to end: you create a ticket from an issue in the demo repo
+(`bond-labs-hq/bond-demo-web`), launch it with `pi` and open its console to watch the agent
+work inside its container until the tests pass. The stretch where pi works is sped up (×3).
+(The app is in Spanish here; the flow is the same in English.)
 
-![bond-orchestrator status: the local service running on 127.0.0.1:6969](/capturas/cap-status.png)
+<Clip name="uso-run" caption="From ticket to console: GitHub issue, “Launch run” and pi at work (sped up ×3)." />
 
-![A Dockerless run: the ticket agent inspects the repo, creates HELLO.md and commits on ticket/hello-md](/capturas/cap-run.png)
+![New ticket with issue #2 picked: the repo and the pi agent fill in on their own](/media/uso-alta.webp)
+
+![The run console: pi changed src/styles.css and npm test passes](/media/uso-consola.webp)
 
 ## Ecosystem pieces
 
