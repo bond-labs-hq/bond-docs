@@ -19,7 +19,7 @@ Para poder ejecutar varios tickets en paralelo con seguridad y reproducibilidad.
 
 ### ¿Entran mis tokens de GitHub o de agentes en la imagen Docker?
 
-No. Las credenciales se guardan localmente en `~/.bond-app` (`0600`) y entran tras arrancar el contenedor **únicamente por `stdin`** (nunca en `Dockerfile`, argumentos ni `docker -e`). Además, el token de GitHub para empujar la rama final se queda en el anfitrión: el contenedor solicita la entrega vía FIFO (`bond-app pr`) y el orquestador hace el `git push` desde el host.
+No. Las credenciales se guardan localmente en `~/.bond-app` (`0600`) y entran tras arrancar el contenedor **únicamente por `stdin`** (nunca en `Dockerfile`, argumentos ni `docker -e`). Eso sí: dentro del run git tiene tu credencial de GitHub en un credential helper (fichero `0600`), así que los agentes pueden hacer `git push` como lo harías tú. La entrega con `bond-app pr` la hace el orquestador desde un repo limpio y abre la PR desde el host.
 
 ### ¿Qué diferencia hay entre el comando `bond-app` viejo y el actual?
 

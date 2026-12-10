@@ -26,14 +26,14 @@ bond-orchestrator diagnose --issue
 La tarjeta en **Bond** indica el motivo exacto:
 
 - **Sin credencial de GitHub**: lanzar un run se rechaza si no hay token guardado. Ve a **Ajustes → GitHub → «Usar mi sesión de gh»** (o pega un PAT).
-- **Agente sin sesión o token caducado**: `claude`, `codex`, `copilot` y `agy` requieren login en **Ajustes → Agentes → «Conectar»**. Si el token de `agy` o `claude` caduca durante un run, el supervisor lo detecta y pasa la tarjeta a **Blocked** para que lo renueves.
+- **Agente sin sesión o token caducado**: `claude`, `codex`, `copilot` y `agy` requieren login en **Ajustes → Agentes → «Conectar»**. Si el token de `agy` o `claude` caduca durante un run, el supervisor lo detecta y pasa la tarjeta a **En espera** (`blocked`) para que lo renueves.
 - **Docker en el run sin el grupo en la imagen**: los tickets llevan «Docker en el run» marcado por defecto. Si tu imagen se construyó sin el grupo `docker`, ve a **Ajustes → Imagen**, marca `docker` y pulsa **«Reconstruir»**.
 - **Hub incompleto (`hub_incomplete`)**: el análisis del hub detectó repos ilegibles, ramas base inexistentes o agentes sin configurar. La tarjeta muestra el diagnóstico y ofrece **«Aprobar arreglos…»** para lo automatizable.
 
-## El run se queda en Waiting
+## El run se queda en espera
 
 - **Verificación fallida (`verification_failed`)**: los `verify_commands` del ticket fallaron 3 veces seguidas. Consulta la salida del comando en la tarjeta y usa **«Desbloquear…»** o corrige los comandos.
-- **El agente salió**: si el proceso del agente principal terminó con error o cerró la sesión, el orquestador lo marca en **Waiting**, lo relanza en una terminal nueva y te avisa para que respondas desde la consola.
+- **El agente salió**: si el proceso del agente principal terminó con error o cerró la sesión, el orquestador lo pasa a **En espera**, lo relanza en una terminal nueva y te avisa para que respondas desde la consola.
 - **Intervención humana en bucle (`needs-human`)**: el agente pausó el bucle pidiendo login/SSO en el navegador compartido o confirmación de negocio; respóndele o inicia sesión y desbloquea la tarjeta.
 
 ## Docker y recursos

@@ -16,12 +16,12 @@ hero:
 features:
   - icon: '<span class="feature-badge">ticket → run</span>'
     title: Del ticket al run
-    details: "Crea un ticket a mano, desde GitHub, Jira o una PR abierta. Arrástralo a Running en Bond y nace un run aislado con su propio hc y bond."
+    details: "Crea un ticket a mano, desde GitHub, Jira o una PR abierta. Lánzalo desde su tarjeta en Bond y nace un run aislado con su propio hc y bond."
     link: /orquestador
     linkText: Cómo funciona el orquestador
   - icon: '<span class="feature-badge">1 contenedor / run</span>'
     title: Aislamiento y seguridad
-    details: "Imagen runner dedicada, credenciales por stdin, sin volúmenes compartidos del host ni puertos publicados. El push de entrega lo hace el orquestador con tu token."
+    details: "Imagen runner dedicada, credenciales por stdin, sin volúmenes compartidos del host ni puertos publicados. Tu credencial de GitHub entra por stdin y la entrega (push y PR) la hace el orquestador."
     link: /orquestador#seguridad
     linkText: Modelo de seguridad
   - icon: '<span class="feature-badge">multi-repo · hub</span>'
@@ -57,7 +57,7 @@ features:
   <div class="bond-step">
     <div class="bond-step-num">4</div>
     <strong>Verificación y PR</strong>
-    <span><code>bond-app pr</code> o «Entregar…» ejecuta los comandos de verificación, commitea y abre la PR desde el host.</span>
+    <span>Pídele al agente <code>bond-app pr</code>: verifica, commitea, empuja la rama y abre la PR.</span>
   </div>
 </div>
 

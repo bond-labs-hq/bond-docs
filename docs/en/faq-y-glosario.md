@@ -19,7 +19,7 @@ For safe, reproducible parallelism. Runs never collide on the same working tree,
 
 ### Do my GitHub or agent tokens ever enter the Docker image?
 
-No. Credentials stay on your host in `~/.bond-app` (`0600`) and enter running containers **strictly over `stdin`** after startup (never in `Dockerfile`, CLI args or `docker -e`). Furthermore, your GitHub push token stays on the host: the container requests delivery over a FIFO (`bond-app pr`) and the orchestrator pushes from a clean host clone.
+No. Credentials stay on your host in `~/.bond-app` (`0600`) and enter running containers **strictly over `stdin`** after startup (never in `Dockerfile`, CLI args or `docker -e`). Note that inside the run git holds your GitHub credential behind a credential helper (a `0600` file), so agents can `git push` just like you would. `bond-app pr` delivery is done by the orchestrator from a clean clone, and the PR is opened from the host.
 
 ### What is the difference between the old `bond-app` command and today's?
 

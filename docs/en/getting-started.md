@@ -49,14 +49,14 @@ If you dismiss it with `Esc`, you can relaunch it anytime from **Settings → Ad
 
 ![The Bond board](/media/kanban.webp)
 
-1. In **Bond**, the board (`bond-board`) organizes cards across five columns: **Ready**, **Running**, **Waiting**, **Finished** and **Error**.
+1. In **Bond**, the board (`bond-board`) organizes cards across five columns: **Ready**, **Running**, **Waiting**, **Finished** and **Failed** (the last one only shows up when it has cards).
 2. Click **"+ Ticket"** and complete the three sections:
    - **What**: write the story manually, pick a GitHub/Jira issue or start from an open PR/remote branch.
    - **Where**: pick the repository and base branch (if the repo has `hub.toml`, Bond detects hub mode automatically).
    - **Who**: pick the agent (and model if applicable) and under *Options*: auto-bondify, Docker-in-Docker, timeout and USD budget cap.
-3. Drag the card to **Running**: the orchestrator creates the container, clones the repo, injects credentials over `stdin` and launches the agent.
+3. The new ticket lands in **Ready**. Click **"Launch…"** on the card, check the summary (cost cap, timeout, agent and branch) and confirm with **"Launch run"**: the orchestrator creates the container, clones the repo, injects credentials over `stdin` and launches the agent.
 4. Click the card to open the live console for that run. Watch `gru` work, switch across delegate panels (`t2`, `t3`…), or message the agent directly.
-5. Once finished, the run moves to **Finished**. Request delivery via **"Deliver…"** (or let the agent call `bond-app pr` inside the run): the orchestrator verifies, commits, pushes `feat/<ticket>` from the host and opens the PR.
+5. To deliver, ask the agent: it runs `bond-app pr` inside the run and the orchestrator verifies, commits, pushes `feat/<ticket>` and opens the PR. When you consider the work done, **"Finished…"** in the card's "⋯" menu moves it to **Finished** (the container stays alive so you can still read its terminals).
 
 ::: warning Stuck in Waiting or Blocked?
 The card displays the exact reason (for instance an agent prompt, exhausted verification retries or an expired OAuth session). Use **"Unlock…"** to reply and resume.

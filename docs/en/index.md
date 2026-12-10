@@ -16,12 +16,12 @@ hero:
 features:
   - icon: '<span class="feature-badge">ticket → run</span>'
     title: From ticket to run
-    details: "Create a ticket manually, from GitHub, Jira or an open PR. Drag it to Running in Bond and an isolated run spins up with its own hc and bond."
+    details: "Create a ticket manually, from GitHub, Jira or an open PR. Launch it from its card in Bond and an isolated run spins up with its own hc and bond."
     link: /en/orquestador
     linkText: How the orchestrator works
   - icon: '<span class="feature-badge">1 container / run</span>'
     title: Isolation and security
-    details: "Dedicated runner image, credentials sent over stdin, zero shared host volumes and no published ports. Delivery pushes happen from the host with your token."
+    details: "Dedicated runner image, credentials sent over stdin, zero shared host volumes and no published ports. Your GitHub credential arrives over stdin, and the orchestrator handles delivery (push and PR)."
     link: /en/orquestador#security
     linkText: Security model
   - icon: '<span class="feature-badge">multi-repo · hub</span>'
@@ -57,7 +57,7 @@ features:
   <div class="bond-step">
     <div class="bond-step-num">4</div>
     <strong>Verify &amp; PR</strong>
-    <span><code>bond-app pr</code> or "Deliver…" runs verification commands, commits and opens the PR from the host.</span>
+    <span>Ask the agent for <code>bond-app pr</code>: it verifies, commits, pushes the branch and opens the PR.</span>
   </div>
 </div>
 

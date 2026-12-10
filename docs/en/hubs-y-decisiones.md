@@ -49,7 +49,7 @@ In a hub, `bond team feat/login` works **vertically**:
 
 1. Creates `feat/login` on the hub (without a worktree or agent on the hub itself) and opens **one worktree and one agent per repository** in the session (or the subset given via `--repos front,back`), all on the same `feat/login` branch.
 2. Enforces **one open vertical branch at a time** to prevent cross-repo conflicts.
-3. In **bond-orchestrator**, selecting a repo with `hub.toml` in "New ticket" mounts the hub at `/workspace/hub`, runs an initial `analyzing` check and, if repos or branches are missing (`hub_incomplete`), moves to **Blocked** with a diagnosis and **"Approve fixes"** before starting the team.
+3. In **bond-orchestrator**, selecting a repo with `hub.toml` in "New ticket" mounts the hub at `/workspace/hub`, runs an initial `analyzing` check and, if repos or branches are missing (`hub_incomplete`), moves to **Waiting** (`blocked`) with a diagnosis and **"Approve fixes"**. Once healthy, gru (the hub agent) starts and opens the team with `bond team` only when you ask.
 
 ## Team catalogs (`bond catalog`)
 
