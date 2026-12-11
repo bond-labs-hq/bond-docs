@@ -206,7 +206,7 @@ export default defineConfig({
 			lang: "en-US",
 			link: "/en/",
 			description:
-				"An opinionated agentic dev environment: link your GitHub or Jira issues to isolated agentic runs and iterate with multi-agent development best practices. Bond, a pi-based harness, works with Claude Code, Codex, Copilot and Antigravity.",
+				"Agentic dev environment, opinionated: link your GitHub or Jira issues to isolated agentic runs and iterate with multi-agent development best practices. Bond, a pi-based harness, works with Claude Code, Codex, Copilot and Antigravity.",
 			themeConfig: {
 				nav: navEn,
 				sidebar: sidebarEn,
