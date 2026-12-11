@@ -4,6 +4,10 @@ layout: home
 hero:
   name: bond
   text: Entorno de desarrollo agéntico opinionado
+  # El hero escribe «prefix + palabra», la borra y escribe la siguiente, en bucle
+  typewriter:
+    prefix: Entorno de desarrollo agéntico
+    words: [opinionado, optimizado, profesional]
   tagline: "Conecta tus issues de GitHub o Jira con runs agénticos aislados e itera con buenas prácticas de desarrollo multiagente. Bond, un harness basado en pi, trabaja codo con codo con Claude Code, Codex, Copilot y Antigravity (agy)."
   actions:
     - theme: brand
