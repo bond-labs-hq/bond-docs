@@ -3,7 +3,11 @@ layout: home
 
 hero:
   name: bond
-  text: An opinionated agentic dev environment
+  text: Agentic dev environment, opinionated
+  # The hero types "prefix + word", erases the word and types the next one, in a loop
+  typewriter:
+    prefix: Agentic dev environment,
+    words: [opinionated, optimized, professional]
   tagline: "Link your GitHub or Jira issues to isolated agentic runs and iterate with multi-agent development best practices. Bond, a pi-based harness, works side by side with Claude Code, Codex, Copilot and Antigravity (agy)."
   actions:
     - theme: brand

@@ -4,6 +4,7 @@ import { useRoute, useData, withBase } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import QuickInstall from "./components/QuickInstall.vue";
 import HeroVideo from "./HeroVideo.vue";
+import HeroTypewriter from "./components/HeroTypewriter.vue";
 
 const { Layout } = DefaultTheme;
 const route = useRoute();
@@ -11,6 +12,7 @@ const { frontmatter, lang } = useData();
 
 const hero = computed(() => frontmatter.value?.hero || null);
 const heroText = computed(() => hero.value?.text);
+const heroTypewriter = computed(() => hero.value?.typewriter);
 const heroTagline = computed(() => hero.value?.tagline);
 const isEn = computed(() => lang.value.startsWith("en"));
 
@@ -104,7 +106,10 @@ watch(
 						alt="bond"
 					/>
 				</div>
-				<span v-if="heroText" class="text">{{ heroText }}</span>
+				<span v-if="heroTypewriter" class="text">
+					<HeroTypewriter :prefix="heroTypewriter.prefix" :words="heroTypewriter.words" />
+				</span>
+				<span v-else-if="heroText" class="text">{{ heroText }}</span>
 			</h1>
 			<p v-if="heroTagline" class="tagline">{{ heroTagline }}</p>
 		</template>
