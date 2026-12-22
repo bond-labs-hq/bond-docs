@@ -4,6 +4,16 @@ title: What's new
 
 # What's new
 
+## 22 December 2026 · Bond 1.5
+
+Start with the board and open a ticket's **Map** to see what it needs and which tickets depend on it. Switch between tickets and repositories, jump to an agent, or preview dependencies from a Kanvas file before saving them.
+
+![A ticket blocks two parallel changes and the documentation that follows them](/media/bond-15-map.png)
+
+[Supervised loops](/en/puesto-y-equipos#loop-mode-inside-a-run-bond-app-loop) are the default. Choose your local team, run a story or plan and review the evidence for each phase. On Linux and macOS, you can also run loops in an existing folder or a managed clone without Docker.
+
+This release also improves keyboard navigation and long forms, restores your previous ticket when you leave Supervisor, opens delegates alongside Gru and improves terminal redraws on macOS.
+
 ## 2026-12-09: containerless tickets (Dockerless)
 
 Tickets no longer require Docker. Two modes, both running locally with your own logins:
@@ -47,13 +57,13 @@ The ecosystem evolved from a local classic-Herdr CLI into a modular architecture
 
 Upgrading from the previous version? See the [migration guide](/en/migracion).
 
-## Reference versions (checked 2026-12-09)
+## Reference versions for Bond 1.5
 
 | Piece | Version | Repository |
 | --- | --- | --- |
-| `bond-orchestrator` | `0.7.2` | [bond-labs-hq/bond-orchestrator](https://github.com/bond-labs-hq/bond-orchestrator) |
-| `bond` (CLI) | `1.18.0` | [bond-labs-hq/bond](https://github.com/bond-labs-hq/bond) |
-| **Bond** (`bond-app`) | `1.3.2` | [bond-labs-hq/bond-app](https://github.com/bond-labs-hq/bond-app) |
+| `bond-orchestrator` | `0.9.0` | [bond-labs-hq/bond-orchestrator](https://github.com/bond-labs-hq/bond-orchestrator) |
+| `bond` (CLI) | `1.19.1` | [bond-labs-hq/bond](https://github.com/bond-labs-hq/bond) |
+| **Bond** (`bond-app`) | `1.5.0` | [bond-labs-hq/bond-app](https://github.com/bond-labs-hq/bond-app) |
 | `hc` (`herdr-core`) | `0.1.22` (pinned in the runner image) | [herdr.dev](https://herdr.dev) |
 
 To stay current: `bond-orchestrator update` upgrades the orchestrator and `bond`, while **Bond** self-updates from its SHA-256 verified GitHub releases.

@@ -63,7 +63,7 @@ You can set a per-ticket timeout and USD cap under *Options*. For local or sessi
 : Coordinator git repository grouping multiple repositories (as submodules or symlinks) to work on cross-repo vertical branches.
 
 **Loop mode (`bond-app loop`)**
-: Supervised review iteration cycle inside a run where `bond-orchestrator` tracks rounds and pauses on `needs-human`.
+: Bond coordinates development and independent review for each phase. Free mode keeps the iteration loop.
 
 **Run**
 : A single execution of a ticket in its own isolated Docker container and `hc` machine.

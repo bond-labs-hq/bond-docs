@@ -20,9 +20,9 @@ el alta, un run, un hub con un agente por repo y los agentes.
 
 ## El tablero (`bond-board`)
 
-Las tarjetas avanzan por cinco columnas. Un ticket nuevo entra en **Listos** y se lanza con **«Lanzar…»** → **«Lanzar run»**; nunca arranca solo. Cada columna agrupa uno o varios estados internos del run (`RunState`):
+Un ticket con requisitos pendientes espera a que se acepten las entregas correspondientes. Al aceptar una entrega, los tickets que ya cumplen sus requisitos pasan a **Listos**. Tú decides cuándo lanzarlos. Abre el **Mapa** para ver las dependencias entre repositorios. El buscador del tablero cubre todas las páginas.
 
-![El tablero de Bond con un ticket en cada columna](/media/kanban.webp)
+![El tablero de tickets en Bond 1.5](/media/bond-15-board.png)
 
 | Columna | Estados (`RunState`) | Significado en el flujo |
 | --- | --- | --- |
@@ -75,9 +75,11 @@ Dentro del contenedor no existe interfaz gráfica; en su lugar los agentes dispo
 | `bond-app pr` | Solicita al orquestador verificar, commitear, hacer push y abrir la PR del run actual. |
 | `bond-app ask "<pregunta>"` | Envía una pregunta de un agente delegado al orquestador del run (`gru`). |
 | `bond-app answer <n> "<texto>"` | Respuesta de `gru` a la pregunta `#n` de un miembro del equipo. |
-| `bond-app loop next --progress yes\|no "<resumen>"` | Cierra una ronda de revisión en modo bucle. |
+| `bond-app loop submit <sha> "<pruebas>"` | Desarrollo envía un commit a revisión. |
+| `bond-app loop review approve <sha> "<pruebas>"` | Revisión aprueba el commit exacto. Usa `changes` para pedir correcciones. |
+| `bond-app loop next --progress yes\|no "<resumen>"` | **Solo en modo libre.** Cierra una ronda de revisión en modo bucle. |
 | `bond-app loop needs-human "<motivo>"` | Pausa el bucle y pasa el run a **En espera** pidiendo intervención humana (p. ej. login/SSO o decisión). |
-| `bond-app loop finish --result pass\|fail --report <ruta>` | Finaliza el bucle con resultado de aceptación o fallo. |
+| `bond-app loop finish --result pass\|fail --report <ruta>` | **Solo en modo libre.** Finaliza el bucle con resultado de aceptación o fallo. |
 
 ## Agentes, credenciales y navegador
 
