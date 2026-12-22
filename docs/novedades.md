@@ -4,6 +4,16 @@ title: Novedades
 
 # Novedades
 
+## 22 de diciembre de 2026 · Bond 1.5
+
+Abre el **Mapa** desde una tarjeta del tablero para ver qué necesita el ticket y qué trabajo bloquea. Puedes alternar entre tickets y repositorios, abrir un agente o revisar las dependencias de un fichero de Kanvas antes de guardarlas.
+
+![Un ticket bloquea dos cambios en paralelo y la documentación que depende de ambos](/media/bond-15-map.png)
+
+El [loop supervisado](/puesto-y-equipos#modo-bucle-dentro-del-run-bond-app-loop) es la opción inicial. Elige tu equipo local, ejecuta una historia o un plan y revisa las pruebas de cada fase. En Linux y macOS también puedes ejecutar loops en una carpeta existente o en un clon gestionado sin Docker.
+
+Esta versión mejora la navegación con teclado y los formularios largos, recupera el ticket al salir del Supervisor, abre los delegados junto a Gru y mejora el redibujado de la terminal en macOS.
+
 ## 2026-12-09: tickets sin contenedor (Dockerless)
 
 Los tickets ya no exigen Docker. Dos modalidades, ambas en el equipo local con tus logins:
@@ -47,13 +57,13 @@ El ecosistema evoluciona de una CLI local centrada en Herdr clásico a una arqui
 
 Si vienes de la versión anterior, consulta la [guía de migración](/migracion).
 
-## Versiones de referencia (comprobadas el 2026-12-09)
+## Versiones de referencia de Bond 1.5
 
 | Pieza | Versión | Repositorio |
 | --- | --- | --- |
-| `bond-orchestrator` | `0.7.2` | [bond-labs-hq/bond-orchestrator](https://github.com/bond-labs-hq/bond-orchestrator) |
-| `bond` (CLI) | `1.18.0` | [bond-labs-hq/bond](https://github.com/bond-labs-hq/bond) |
-| **Bond** (`bond-app`) | `1.3.2` | [bond-labs-hq/bond-app](https://github.com/bond-labs-hq/bond-app) |
+| `bond-orchestrator` | `0.9.0` | [bond-labs-hq/bond-orchestrator](https://github.com/bond-labs-hq/bond-orchestrator) |
+| `bond` (CLI) | `1.19.1` | [bond-labs-hq/bond](https://github.com/bond-labs-hq/bond) |
+| **Bond** (`bond-app`) | `1.5.0` | [bond-labs-hq/bond-app](https://github.com/bond-labs-hq/bond-app) |
 | `hc` (`herdr-core`) | `0.1.22` (fijado en la imagen runner) | [herdr.dev](https://herdr.dev) |
 
 Para mantenerte al día: `bond-orchestrator update` actualiza el orquestador y `bond`, mientras que **Bond** se actualiza desde sus releases con verificación SHA-256.

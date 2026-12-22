@@ -71,17 +71,17 @@ bond team clean --delete-branch
 
 ## Loop mode inside a run (`bond-app loop`)
 
-Inside a **Bond** run you can enable supervised review loops where `bond-orchestrator` tracks the iteration clock while agents coordinate via the in-run `bond-app` binary:
+In **Settings → Loop**, choose a coordinator (Gru), developer and reviewer. Each role inherits the ticket agent by default. Choose an agent to enter a model ID or leave it blank for the agent's default. Settings stay on this installation.
 
-1. **Team-to-lead questions**:
-   - A teammate asks `gru`: `bond-app ask "What shape does /login return?"` — delivered to `gru`'s terminal as `[bond-app ask #1 de <agent>]`.
-   - `gru` replies: `bond-app answer 1 "Returns { token, expires_at }"`.
-2. **Advancing review rounds**:
-   - `bond-app loop next --progress yes|no "<summary>"` logs one review iteration from `gru`.
-3. **Requesting human help**:
-   - `bond-app loop needs-human "<reason>"` pauses the loop and moves the run to **Waiting** (for instance, when a browser SSO login or product call is required).
-4. **Finishing the loop**:
-   - `bond-app loop finish --result pass|fail --report <path>`: `pass` readies the run for delivery; `fail` stops in waiting with the report attached.
+![Local roles and the review limit in the Spanish UI](/media/bond-15-team.png)
+
+1. Enable **Loop mode** on a hub or Dockerless ticket. Choose Gru when creating the ticket. Gru coordinates this ticket separately from the global Supervisor.
+2. Open **Agents → Start loop**. Keep **Supervised** and choose the ticket story for one phase, or a Markdown plan from `docs/plans/` or `project-docs/plans/`. Use headings such as `### P1 · Import` and specify prerequisites with `- Dependencies: P1.` in the next phase. You can override development and review for this run.
+3. Bond opens a development worktree and a fresh review worktree for each round. Changes require a new commit and another review. After three unsuccessful reviews by default, Bond pauses for your input.
+4. Bond checks the approved merge before advancing the ticket branch. Add a command such as `npm test` if you want to run the project suite. Without configured commands only Git's diff check runs automatically. Local folders need a Git commit and a separate, available ticket branch.
+5. Inspect the evidence in **Agents** or the map. Accept the technical result when ready. Publishing is off by default. Deliver manually from an existing folder. Accepting a ticket delivery is a separate step that unlocks its dependents.
+
+**Free** retains the iteration loop. Gru can use `bond-app loop next` and `bond-app loop finish` there. Both modes support questions with `bond-app ask` and replies with `bond-app answer`. The log lives in `docs/loops/`.
 
 ## Sessions, budgets and handoffs
 

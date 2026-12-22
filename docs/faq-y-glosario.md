@@ -66,7 +66,7 @@ Puedes fijar timeout y tope en USD por ticket en «Opciones». En sesiones de tr
 : Registro versionado en `docs/decisions/*.md` gestionado por `bond decisions`, con estados (`proposed`, `accepted`, `rejected`, `superseded`) y trailers git `Agent:` / `Decision:`.
 
 **Modo bucle (`bond-app loop`)**
-: Ciclo supervisado de rondas de revisión dentro de un run donde `bond-orchestrator` controla el límite de iteraciones y pausa si hace falta intervención humana (`needs-human`).
+: Bond coordina el desarrollo y la revisión independiente de cada fase. El modo libre conserva el bucle por iteraciones.
 
 **Run**
 : Ejecución concreta de un ticket dentro de su propio contenedor Docker aislado y su máquina `hc`. Un ticket puede tener uno o varios runs sucesivos.

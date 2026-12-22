@@ -26,9 +26,9 @@ runs: creating a ticket, a run, a hub with one agent per repo, and the agents.
 
 ## The board (`bond-board`)
 
-Cards flow across five columns mapping internal run states (`RunState`). A new ticket lands in **Ready** and starts with **"Launch…"** → **"Launch run"**; it never starts on its own.
+A ticket with outstanding prerequisites waits for the relevant deliveries to be accepted. Accepting a delivery makes eligible tickets ready. You choose when to launch them. Select **Map** to see dependencies across repositories. The board search covers every page.
 
-![The Bond board with a ticket in each column](/media/kanban.webp)
+![The ticket board in Bond 1.5](/media/bond-15-board.png)
 
 | Column | Run states (`RunState`) | What's happening |
 | --- | --- | --- |
@@ -81,9 +81,11 @@ Inside the container there is no desktop GUI; instead agents use `bond-app`, tal
 | `bond-app pr` | Triggers verification, commit, host-side push and PR creation for the current run. |
 | `bond-app ask "<question>"` | Sends a teammate's question up to the lead agent (`gru`). |
 | `bond-app answer <n> "<text>"` | Reply from `gru` to teammate question `#n`. |
-| `bond-app loop next --progress yes\|no "<summary>"` | Closes one review iteration in loop mode. |
+| `bond-app loop submit <sha> "<evidence>"` | Development submits a commit for review. |
+| `bond-app loop review approve <sha> "<evidence>"` | The reviewer approves the exact commit. Use `changes` to request corrections. |
+| `bond-app loop next --progress yes\|no "<summary>"` | **Free mode only.** Closes one review iteration in loop mode. |
 | `bond-app loop needs-human "<reason>"` | Pauses the loop and moves the run to **Waiting** requesting human help (e.g., SSO login or product decision). |
-| `bond-app loop finish --result pass\|fail --report <path>` | Ends the loop with pass or fail status. |
+| `bond-app loop finish --result pass\|fail --report <path>` | **Free mode only.** Ends the loop with pass or fail status. |
 
 ## Agents, credentials and shared browser
 

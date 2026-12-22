@@ -71,17 +71,17 @@ bond team clean --delete-branch
 
 ## Modo bucle dentro del run (`bond-app loop`)
 
-En un run de **Bond** puedes activar rondas automáticas de revisión (*loop mode*) donde `bond-orchestrator` lleva el reloj de iteraciones y los agentes deciden cuándo preguntar, avanzar o terminar usando el comando interno `bond-app`:
+En **Ajustes → Loop**, elige quién coordina (Gru), desarrolla y revisa. Cada rol hereda el agente del ticket por defecto. Elige un agente para indicar un modelo o deja el campo vacío para usar el predeterminado del agente. Las preferencias se guardan en esta instalación.
 
-1. **Preguntas entre equipo y orquestador**:
-   - Un miembro delegado pregunta a `gru`: `bond-app ask "¿Qué contrato devuelve /login?"` — llega a la terminal de `gru` como `[bond-app ask #1 de <agente>]`.
-   - `gru` responde: `bond-app answer 1 "Devuelve { token, expires_at }"`.
-2. **Avanzar rondas de revisión**:
-   - `bond-app loop next --progress yes|no "<resumen>"` registra una iteración de revisión de `gru`.
-3. **Pedir intervención humana**:
-   - `bond-app loop needs-human "<motivo>"` pausa el bucle y mueve el run a **En espera** (útil cuando hace falta un login/SSO en el navegador compartido o resolver una duda de negocio).
-4. **Cerrar el bucle**:
-   - `bond-app loop finish --result pass|fail --report <ruta>`: si termina en `pass`, queda listo para entrega; si termina en `fail`, pasa a espera con el informe enlazado.
+![Equipo local y límite de revisiones](/media/bond-15-team.png)
+
+1. Activa **Modo loop** en un ticket de hub o sin contenedor. Al crearlo eliges a Gru, que coordina ese ticket independientemente del Supervisor global.
+2. Abre **Agentes → Iniciar loop**. Mantén **Supervisado** y elige la historia para ejecutar una fase, o un plan Markdown de `docs/plans/` o `project-docs/plans/`. Usa encabezados como `### P1 · Importación` y especifica los requisitos de la siguiente fase con `- Dependencias: P1.` Puedes cambiar desarrollo y revisión solo para esta ejecución.
+3. Bond abre un worktree de desarrollo y uno nuevo de revisión por ronda. Si hay correcciones, se exige un nuevo commit y otra revisión. Por defecto, tras tres revisiones negativas Bond se detiene para que intervengas.
+4. Bond comprueba la integración aprobada antes de avanzar la rama del ticket. Añade un comando como `npm test` para ejecutar las pruebas del proyecto. Si no hay comandos configurados, la única comprobación automática del diff es la de Git. Una carpeta local necesita un commit de Git y una rama de ticket independiente y libre.
+5. Revisa las evidencias en **Agentes** o en el mapa y acepta el resultado técnico cuando estés conforme. La publicación viene desactivada. En carpetas existentes la entrega es manual. Aceptar la entrega del ticket es otro paso, que desbloquea los tickets dependientes.
+
+**Libre** conserva el bucle por iteraciones. Aquí Gru puede usar `bond-app loop next` y `bond-app loop finish`. Ambos modos admiten preguntas con `bond-app ask` y respuestas con `bond-app answer`. El registro queda en `docs/loops/`.
 
 ## Sesiones, presupuesto y traspasos
 
